@@ -202,3 +202,7 @@ body.in-tour .tour-stage { cursor: pointer; }
 html:has(body.in-tour), body.in-tour { background: #0b0f0d !important; }
 body.in-tour #nav, body.in-tour #nav.on-hero { background: transparent !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 @media (max-width: 860px) { body.in-tour #nav .logo, body.in-tour #nav a, body.in-tour #nav button { color: #fff; } }
+/* Phones: Safari's bottom bar is see-through and the stage is only as tall as the small viewport, so the next (light) section peeked in under it.
+   While the walkthrough plays, a black sheet hangs below the stage and covers whatever follows. */
+body.in-tour section.tour { z-index: 60; }
+body.in-tour section.tour::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; height: 100lvh; background: #0b0f0d; pointer-events: none; }
