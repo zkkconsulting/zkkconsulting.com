@@ -206,3 +206,8 @@ body.in-tour #nav, body.in-tour #nav.on-hero { background: transparent !importan
    While the walkthrough plays, a black sheet hangs below the stage and covers whatever follows. */
 body.in-tour section.tour { z-index: 60; }
 body.in-tour section.tour::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; height: 100lvh; background: #0b0f0d; pointer-events: none; }
+/* While the walkthrough plays the page itself must not move: a swipe used to drag the page, then the script snapped it back,
+   so the paper and caption bounced. Freeze native scrolling; the swipe only turns pages. */
+html:has(body.in-tour), body.in-tour { overflow: hidden !important; overscroll-behavior: none; }
+body.in-tour .tour-stage { touch-action: none; }
+body.in-tour .tour-stage a, body.in-tour .tour-stage button { touch-action: manipulation; }

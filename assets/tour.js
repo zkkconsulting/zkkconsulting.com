@@ -165,6 +165,7 @@
   function hold() { window.scrollTo(0, saved); }
   var intent = ScrollTrigger.observe({
     type: 'wheel,touch', tolerance: 12, preventDefault: true, wheelSpeed: -1,   // -1 makes wheel match touch: a finger swiping up moves forward
+    ignore: 'a, button',   // taps on Skip and the closing buttons must reach the link (iOS drops the click once the touch is cancelled)
     onUp: function () { go(1); }, onDown: function () { go(-1); }
   });
   intent.disable();
@@ -186,7 +187,8 @@
     reset();
     var next = root.nextElementSibling, navH = (document.getElementById('nav') || {}).offsetHeight || 0;
     var y = dir > 0 ? (next ? next.getBoundingClientRect().top + scrollY - navH : pin.end + 2) : Math.max(0, pin.start - innerHeight * .6);
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    // start a frame later, once the page is unfrozen; a scroll begun while it was still frozen got cancelled
+    setTimeout(function () { window.scrollTo({ top: y, behavior: 'smooth' }); }, 30);
   }
   // Keys: Escape leaves the walkthrough on its finished state; back keys step back; any other key steps forward.
   // Closing (Esc, Skip, or past the last page) puts the walkthrough back on its cover, ready to play again.
@@ -208,7 +210,12 @@
   });
   // Skip links close the walkthrough and jump to the samples list.
   root.querySelectorAll('.tour-skip').forEach(function (a) {
-    a.addEventListener('click', reset);
+    // close, then glide to the samples list; capture + stop so the site-wide "#" link scroller does not run a second, competing scroll.
+    // Acts on pointerup as well: while the page is locked a tap's click can be lost, and then Skip did nothing.
+    var done = 0;
+    function skip(e) { e.preventDefault(); e.stopImmediatePropagation(); if (Date.now() - done < 600) return; done = Date.now(); leave(1); }
+    a.addEventListener('pointerup', skip, true);
+    a.addEventListener('click', skip, true);
   });
 
   // Play locks the page onto the report; the first scroll, click or key turns the first page.
