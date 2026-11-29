@@ -94,7 +94,7 @@
   size();
   var tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
   tl.addLabel('s-1', 0);
-  gsap.set(book, {
+  var bookStart = {
     x: function () { return narrow() ? 0 : innerWidth * .2; },
     y: function () {   // on phones, start the page just below the intro text (short Safari viewports used to overlap)
       if (!narrow()) return innerHeight * .04;
@@ -103,7 +103,8 @@
     },
     scale: function () { return narrow() ? .72 : .82; },
     transformOrigin: '50% 50%'   // upright beside the title, no tilt
-  });
+  };
+  gsap.set(book, bookStart);
   tl.to(intro, { autoAlpha: 0, y: -40, duration: .7, ease: 'power1.in' }, 0)
     .to(book, { x: 0, y: 0, scale: 1, duration: 1.3, ease: 'power3.inOut' }, 0.1);
 
@@ -190,7 +191,7 @@
   // Keys: Escape leaves the walkthrough on its finished state; back keys step back; any other key steps forward.
   // Closing (Esc, Skip, or past the last page) puts the walkthrough back on its cover, ready to play again.
   var swap = 0;
-  function reset() { clearTimeout(swap); root.classList.remove('is-starting'); armed = false; unlock(); if (step) step.kill(); busy = false; tl.progress(0); idx = -1; root.classList.remove('is-playing'); }
+  function reset() { clearTimeout(swap); root.classList.remove('is-starting'); armed = false; unlock(); if (step) step.kill(); busy = false; tl.progress(0); idx = -1; root.classList.remove('is-playing'); if (nudge) nudge.kill(); gsap.set(book, bookStart); tl.invalidate(); }
   var BACK = ['ArrowUp', 'ArrowLeft', 'PageUp', 'Backspace'];
   var IGNORE = /^(Tab|Shift|Control|Alt|Meta|CapsLock|Fn|ContextMenu|F\d{1,2}|Unidentified)$/;
   addEventListener('keydown', function (e) {
@@ -222,14 +223,22 @@
       Promise.race([Promise.all(imgs.map(function (im) { return im.decode ? im.decode().catch(function () {}) : 0; })), new Promise(function (r) { setTimeout(r, 1500); })])
         .then(function () { busy = false; });
       root.classList.add('is-starting');   // headline and button fade out first, then the guide fades in
-      swap = setTimeout(function () { root.classList.remove('is-starting'); root.classList.add('is-playing'); clearGuide(); }, 320);
+      swap = setTimeout(function () { root.classList.remove('is-starting'); root.classList.add('is-playing'); clearGuide(); setTimeout(clearGuide, 750); }, 320);
     });
   });
   // phones: the instruction list is taller than the headline it replaces, so drop the page below it if they would overlap
-  function clearGuide() {
-    if (!narrow()) return;
-    var d = intro.getBoundingClientRect().top + intro.offsetHeight + 24 - book.getBoundingClientRect().top;
-    if (d > 0) gsap.to(book, { y: '+=' + d, duration: .35, ease: 'power2.out', onComplete: function () { tl.invalidate(); } });
+  // and if the space left below the list is too short for the page, shrink the page so it fits without touching the list
+  var nudge = null;
+  function clearGuide(instant) {
+    if (!narrow() || idx !== -1 || !root.classList.contains('is-playing')) return;
+    var r = book.getBoundingClientRect(), top = intro.getBoundingClientRect().bottom + 20, room = innerHeight - 12 - top;
+    if (r.top >= top && r.bottom <= innerHeight - 12) return;
+    var f = Math.min(1, room / r.height), s = gsap.getProperty(book, 'scale') * f;
+    var dy = top + r.height * f / 2 - (r.top + r.height / 2);
+    if (nudge) nudge.kill();
+    nudge = gsap.to(book, { y: '+=' + dy, scale: s, duration: instant ? 0 : .35, ease: 'power2.out', onComplete: function () { tl.invalidate(); } });
   }
+  // re-check when the guide's fade-in finishes and whenever Safari's bars change the screen height
+  addEventListener('resize', function () { clearGuide(true); });
   addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
