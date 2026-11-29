@@ -198,3 +198,7 @@ body.in-tour .tour-stage { cursor: pointer; }
 .tour.is-starting .tour-stage::after, .tour.is-playing .tour-stage::after { transform: translateY(100%); }
 /* narrow screens always get the short two-row list (click or scroll), whatever the pointer */
 @media (max-width: 860px) { .tour-how.tour-keys { display: none !important; } .tour-how.tour-touch { display: grid !important; } }
+/* Phones: once Play is pressed the whole page goes black (page, nav and the browser bar), not only the stage */
+html:has(body.in-tour), body.in-tour { background: #0b0f0d !important; }
+body.in-tour #nav, body.in-tour #nav.on-hero { background: transparent !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+@media (max-width: 860px) { body.in-tour #nav .logo, body.in-tour #nav a, body.in-tour #nav button { color: #fff; } }

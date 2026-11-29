@@ -216,6 +216,11 @@
       reset();
       armed = true;
       lock(pin.start + 1);
+      // hold the first step until every page is decoded (max 1.5 s), so turning pages never stutters while an image loads
+      busy = true;
+      var imgs = leaves.map(function (l) { return l.querySelector('img'); });
+      Promise.race([Promise.all(imgs.map(function (im) { return im.decode ? im.decode().catch(function () {}) : 0; })), new Promise(function (r) { setTimeout(r, 1500); })])
+        .then(function () { busy = false; });
       root.classList.add('is-starting');   // headline and button fade out first, then the guide fades in
       swap = setTimeout(function () { root.classList.remove('is-starting'); root.classList.add('is-playing'); clearGuide(); }, 320);
     });

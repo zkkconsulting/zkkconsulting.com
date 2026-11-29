@@ -399,6 +399,12 @@
       var s = document.createElement('source'); s.src = v.dataset[x[0]]; s.type = x[1]; v.appendChild(s);
     });
     v.load(); sync();
+    // keep looping: phones pause or end a looped clip on their own (power saving, buffering, network hiccup), so restart it whenever it is on screen
+    v.addEventListener('ended', function () { v.currentTime = 0; sync(); });
+    v.addEventListener('pause', function () { if (seen && !document.hidden && !v.ended) setTimeout(sync, 150); });
+    v.addEventListener('stalled', function () { setTimeout(sync, 400); });
+    v.addEventListener('canplay', sync);
+    setInterval(function () { if (seen && !document.hidden && v.paused) sync(); }, 2000);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }).observe(v);
     document.addEventListener('visibilitychange', sync);
     addEventListener('pageshow', sync);
