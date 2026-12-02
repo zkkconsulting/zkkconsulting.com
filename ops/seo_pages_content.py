@@ -156,6 +156,24 @@ dict(
 </tbody>
 </table>
 <p>Bundles start at $3,999, and specialized work such as competitor deep dives, pricing research or investor target lists gets one fixed quote. Full detail is on <a href="/services/">services and pricing</a>.</p>'''),
+('Price comparison', 'How our prices compare', '''<p>Most market research firms quote per project, and published ranges start well above our packages. ZKK's prices are a fraction of a typical custom study:</p>
+<table>
+<thead><tr><th>Option</th><th>Typical published price</th></tr></thead>
+<tbody>
+<tr><td>Research agency: online survey, 400 to 1,000 responses</td><td>$5,000 to $15,000+ <a href="https://www.driveresearch.com/market-research-company-blog/how-much-does-market-research-cost/" rel="nofollow noopener" target="_blank">(Drive Research)</a></td></tr>
+<tr><td>Custom study for a mid-size company</td><td>$25,000 to $75,000 <a href="https://mainbrainresearch.com/how-much-does-market-research-cost-2025/" rel="nofollow noopener" target="_blank">(Main Brain Research)</a></td></tr>
+<tr><td>Custom project from an analyst firm such as Gartner or Forrester</td><td>$50,000 to $250,000+ <a href="https://marketintelligencetools.com/reports/market-research-cost/" rel="nofollow noopener" target="_blank">(Vendr estimate)</a></td></tr>
+<tr><td><strong>ZKK fixed-price packages</strong></td><td><strong>$1,999 to $7,499</strong></td></tr>
+</tbody>
+</table>
+<p>Quotes are not always like for like: agency prices often include surveys or interviews with recruited respondents. Ranges are the firms' own published figures, checked December 2026.</p>
+<h3>Why we can charge less</h3>
+<ul>
+<li><strong>The people you talk to do the work.</strong> A small senior team with engineering and finance backgrounds researches and writes every report. Nothing is handed down to a junior analyst you never meet.</li>
+<li><strong>No layers to pay for.</strong> Large firms carry partners, account managers, sales teams and internal sign-off chains, and their prices cover all of it. We answer your question directly.</li>
+<li><strong>Scope fixed up front.</strong> One statement of work, one price. No hourly meter and no change orders for questions we already agreed to answer.</li>
+<li><strong>Public, checkable sources.</strong> Packages are built from filings, databases, patents and company data, not paid survey panels. If your decision truly needs new survey data, we say so on the free call.</li>
+</ul>'''),
 ('Choosing', 'How to compare market research consulting firms', '''<p>Large consulting firms, research agencies, freelancers and boutique firms all sell market research. A few questions separate them quickly.</p>
 <ul>
 <li><strong>Is the price fixed?</strong> Hourly billing moves the risk to you. A fixed price with a written scope does not.</li>
@@ -183,7 +201,7 @@ dict(
     ],
     faq=[
 ('What does a market research consultant do?', 'A market research consultant answers a business question with evidence, such as market size, competitors, pricing or demand, and delivers a sourced report you can decide from.'),
-('How much does market research consulting cost?', 'It varies widely. Large firms often charge tens of thousands of dollars. ZKK publishes fixed prices: $1,999 for patent landscape research and $2,499 to $7,499 for market research packages. See our guide to what market research costs.'),
+('How much does market research consulting cost?', 'It varies widely. Agencies commonly quote $25,000 to $75,000 for a custom study, and analyst firms more. ZKK publishes fixed prices: $1,999 for patent landscape research and $2,499 to $7,499 for market research packages. See our guide to what market research costs.'),
 ('Do you work with companies outside Texas or outside medical devices?', 'Yes. ZKK is a Texas LLC and works with clients of any size, in any industry and location. Medical devices and engineering-led products are a specialty.'),
 ('How long does a project take?', 'Most packages deliver in weeks. The timeline is fixed in the statement of work before research starts.'),
 ('Can I see a sample before hiring you?', 'Yes. Our samples page lets you page through a real sample report.'),
@@ -214,6 +232,8 @@ dict(
     .calc-out div { border: 1px solid rgba(128,128,128,.28); border-radius: 12px; padding: 1rem; }
     .calc-out b { display: block; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
     .calc-out output { display: block; font-size: 1.6rem; font-weight: 600; margin: .3rem 0; }
+    .calc-note { margin-top: 1.2rem; font-size: .95rem; }
+    .calc-note a { font-weight: 600; }
     .calc-out small { display: block; font-size: .8rem; opacity: .7; line-height: 1.4; }
     @media (max-width: 640px) { .calc .row, .calc-out { grid-template-columns: 1fr; } }
   </style>
@@ -237,6 +257,7 @@ dict(
         <div><b>SAM</b><output id="oS">-</output><small id="fS"></small></div>
         <div><b>SOM</b><output id="oO">-</output><small id="fO"></small></div>
       </div>
+      <p class="calc-note">A calculator is only as good as its inputs. Need each one sourced and defensible for investors? That is our <a href="/services/#growth">Growth package</a>, $4,499.</p>
     </div>'''),
 ('Formula', 'The TAM, SAM, SOM formula', '''<p>This calculator uses the bottom-up method, which builds the market from units you can count:</p>
 <ul>
@@ -300,14 +321,14 @@ dict(
 dict(
     path='/insights/startup-market-research/',
     title='How to Do Market Research for a Startup',
-    desc='How to do market research for a startup: the five questions to answer, primary vs secondary research, free data sources, and what investors check.',
+    desc='How to do market research for a startup: the five questions to answer, primary vs secondary research, where the data comes from, and what investors check.',
     crumbs=[('Guides', SITE + '/insights/')], crumb='Startup market research',
     preset='research', eyebrow='Startup guide',
     h1='How to do market research for a startup',
     lede='The questions to answer first, where to find the data, and when to get help.',
     cta2=('/market-research-consultant-for-startups/', 'Research for startups'),
     schema=article('How to do market research for a startup',
-                   'How to do market research for a startup: the five questions to answer, primary vs secondary research, free data sources, and what investors check.'),
+                   'How to do market research for a startup: the five questions to answer, primary vs secondary research, where the data comes from, and what investors check.'),
     sections=[
 ('Start here', 'The five questions startup market research answers', '''<p>Market research for a startup is not a report for its own sake. It exists to answer the questions that decide whether to build, raise, launch or change course. Most early research comes down to five:</p>
 <ol>
@@ -329,19 +350,8 @@ dict(
 <li>Map competitors and pricing.</li>
 <li>Summarize what you learned, what is still assumed, and what you will test next.</li>
 </ol>'''),
-('Sources', 'Free and low-cost data sources', '''<table>
-<thead><tr><th>Source</th><th>Good for</th></tr></thead>
-<tbody>
-<tr><td>U.S. Census Bureau (County Business Patterns, Economic Census)</td><td>Counting businesses by industry and location</td></tr>
-<tr><td>Bureau of Labor Statistics</td><td>Employment, wages and prices by occupation and industry</td></tr>
-<tr><td>SEC EDGAR filings</td><td>Public competitors' revenue, segments and risks</td></tr>
-<tr><td>Google Patents and USPTO</td><td>Who is building what, and where the technology is heading</td></tr>
-<tr><td>FDA device databases</td><td>Cleared devices and competitors, for medical device startups</td></tr>
-<tr><td>Google Trends</td><td>Relative interest over time</td></tr>
-<tr><td>Competitor sites, reviews and job postings</td><td>Positioning, pricing and direction</td></tr>
-</tbody>
-</table>
-<p>Industry associations and trade publications often publish market figures too. Note how each defines the market, because definitions rarely match your product exactly.</p>'''),
+('Sources', 'Where the data comes from', '''<p>Good starting points are government statistics (U.S. Census Bureau, Bureau of Labor Statistics), public company filings, patent databases and competitors' own websites. Each defines the market a little differently, so the hard part is not finding a number but reconciling several, sourcing each input, and checking that the definition matches your product.</p>
+<p>That reconciliation is most of the work in a report an investor will scrutinize, and it is what our <a href="/services/">fixed-price packages</a> deliver.</p>'''),
 ('Investors', 'What investors check', '''<p>Investors rarely argue with a market figure directly. They ask where each input came from. A bottom-up market size with named sources, a competitor list that includes the status quo, and a price backed by comparison will hold up. A single top-down number from a press release will not.</p>
 <p>Our guides on <a href="/insights/when-do-you-need-market-research/">when you need market research</a> and <a href="/insights/competitor-analysis-for-pitch-deck/">competitor analysis for a pitch deck</a> go deeper.</p>'''),
 ('Help', 'When to hire help', '''<p>Do the early, cheap research yourself. It teaches you the market. Bring in a <a href="/market-research-consulting/">market research consultant</a> when the stakes rise: a fundraise, a launch, a pricing decision, or when you need a sourced report an outsider will scrutinize. ZKK's fixed-price packages for startups run from $2,499 to $7,499; see <a href="/market-research-consultant-for-startups/">which package fits each stage</a>.</p>'''),
