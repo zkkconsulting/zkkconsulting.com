@@ -25,6 +25,9 @@
 - [Market sizing for startups](https://zkkconsulting.com/market-sizing-for-startups/): TAM, SAM and SOM in the $4,499 Growth package
 - [What market research costs for a startup](https://zkkconsulting.com/services/#prices): fixed prices, terms and what drives cost
 - [Guides for founders](https://zkkconsulting.com/insights/): market sizing, patent landscapes and competitor analysis explained
+- [Market research consulting](https://zkkconsulting.com/market-research-consulting/): fixed-price market research consulting firm, packages $1,999 to $7,499
+- [Competitive pricing analysis](https://zkkconsulting.com/competitive-pricing-analysis/): how to compare competitor prices; pricing research in the $7,499 Comprehensive package
+- [TAM SAM SOM calculator](https://zkkconsulting.com/tam-sam-som-calculator/): free bottom-up market size calculator
 
 ## Work samples
 
@@ -34,6 +37,8 @@
 ## Guides
 
 - [All guides](https://zkkconsulting.com/insights/)
+- [Competitive landscape analysis: step-by-step guide](https://zkkconsulting.com/insights/competitive-landscape-analysis/)
+- [How to do market research for a startup](https://zkkconsulting.com/insights/startup-market-research/)
 - [How to do a patent landscape search](https://zkkconsulting.com/insights/how-to-do-a-patent-landscape-search/)
 - [Patent landscape vs freedom to operate](https://zkkconsulting.com/insights/landscape-vs-freedom-to-operate/)
 - [How to size a market for a new device](https://zkkconsulting.com/insights/how-to-size-a-market-for-a-new-device/)
