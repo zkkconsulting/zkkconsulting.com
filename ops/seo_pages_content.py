@@ -163,7 +163,7 @@ dict(
 <tr><td>Research agency: online survey, 400 to 1,000 responses</td><td>$5,000 to $15,000+ <a href="https://www.driveresearch.com/market-research-company-blog/how-much-does-market-research-cost/" rel="nofollow noopener" target="_blank">(Drive Research)</a></td></tr>
 <tr><td>Custom study for a mid-size company</td><td>$25,000 to $75,000 <a href="https://mainbrainresearch.com/how-much-does-market-research-cost-2025/" rel="nofollow noopener" target="_blank">(Main Brain Research)</a></td></tr>
 <tr><td>Custom project from an analyst firm such as Gartner or Forrester</td><td>$50,000 to $250,000+ <a href="https://marketintelligencetools.com/reports/market-research-cost/" rel="nofollow noopener" target="_blank">(Vendr estimate)</a></td></tr>
-<tr><td><strong>ZKK fixed-price packages</strong></td><td><strong>$1,999 to $7,499</strong></td></tr>
+<tr><td><strong>ZKK fixed-price packages</strong></td><td><strong>$2,499 to $7,499</strong>, fixed by scope</td></tr>
 </tbody>
 </table>
 <p>Quotes are not always like for like: agency prices often include surveys or interviews with recruited respondents. Ranges are the firms' own published figures, checked December 2026.</p>
