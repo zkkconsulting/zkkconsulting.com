@@ -434,3 +434,25 @@
     add('Referral pricing on', localStorage.getItem('zkk-ref') === '1' ? 'yes' : 'no');
   } catch (e) {}
 })();
+
+/* No one-word last lines: glue each text block's last two words with a
+   no-break space. Reverted if the glued pair would overflow its box on a narrow screen. */
+(function () {
+  function glue() {
+    document.querySelectorAll('main p, main li, main td, main th, main h1, main h2, main h3, main h4, main summary, main .lede, footer p, footer li').forEach(function (el) {
+      if (el.querySelector('p, li, ul, ol, div, table')) return;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+      while (w.nextNode()) if (w.currentNode.data.trim()) nodes.push(w.currentNode);
+      var words = el.textContent.trim().split(/\s+/);
+      if (words.length < 3 || (words[words.length - 2] + words[words.length - 1]).length > 40) return;
+      var undo = function (n, old) { if (el.scrollWidth > el.clientWidth + 1) n.data = old; };
+      for (var i = nodes.length - 1; i >= 0; i--) {
+        var n = nodes[i], d = n.data.replace(/\s+$/, ''), k = d.lastIndexOf(' ');
+        if (i === nodes.length - 1 && k > -1 && d.slice(0, k).trim()) { var o = n.data; n.data = d.slice(0, k) + '\u00A0' + n.data.slice(k + 1); undo(n, o); return; }
+        if (i < nodes.length - 1 && /\s$/.test(n.data)) { var o2 = n.data; n.data = n.data.replace(/\s+$/, '\u00A0'); undo(n, o2); return; }
+        if (i < nodes.length - 1) return;
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', glue); else glue();
+})();

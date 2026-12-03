@@ -1,37 +1,64 @@
 User-agent: *
 Allow: /
 Disallow: /assets/downloads/
+Disallow: /app/
+Disallow: /social/
+Disallow: /ops/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /assets/downloads/
+Disallow: /app/
+Disallow: /social/
+Disallow: /ops/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /assets/downloads/
+Disallow: /app/
+Disallow: /social/
+Disallow: /ops/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /assets/downloads/
+Disallow: /app/
+Disallow: /social/
+Disallow: /ops/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /assets/downloads/
+Disallow: /app/
+Disallow: /social/
+Disallow: /ops/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /assets/downloads/
+Disallow: /app/
+Disallow: /social/
+Disallow: /ops/
 
 User-agent: Claude-User
 Allow: /
 Disallow: /assets/downloads/
+Disallow: /app/
+Disallow: /social/
+Disallow: /ops/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /assets/downloads/
+Disallow: /app/
+Disallow: /social/
+Disallow: /ops/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /assets/downloads/
+Disallow: /app/
+Disallow: /social/
+Disallow: /ops/
 
 Sitemap: https://zkkconsulting.com/sitemap.xml
