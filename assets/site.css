@@ -3992,3 +3992,31 @@ h1, h2, h3, h4, summary, .lede { text-wrap: balance; }
 :root body.home #reviews .rv-logos:focus-visible { outline: 2px solid #b8860b; outline-offset: 6px; border-radius: 6px; }
 /* Nav glow without green: navy + ZKK gold only. */
 :root body nav#nav::before { background-image: radial-gradient(40% 160% at 20% 0%, rgba(30,64,175,.35), transparent 70%), radial-gradient(35% 160% at 80% 100%, rgba(184,134,11,.4), transparent 70%), radial-gradient(28% 160% at 35% 100%, rgba(184,134,11,.22), transparent 70%), radial-gradient(30% 140% at 55% 10%, rgba(11,19,43,.6), transparent 70%) !important; }
+
+/* Footer, Dec 2026: one black block. The page's closing call to action sits at the top of the footer
+   (bold uppercase headline left, square buttons right), then the links. No green, no lines. */
+:root body footer.site-footer.zf { background: #0a0a0a !important; background-image: none !important; padding-top: clamp(56px, 7vw, 88px) !important; }
+:root body footer.site-footer.zf::before, :root body footer.site-footer.zf::after { display: none !important; }
+footer.site-footer.zf > .cta-band { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; align-items: end; margin: 0 0 3rem !important; padding: 0 0 3rem !important; background: none !important; border: 0 !important; border-bottom: 1px solid rgba(255,255,255,.14) !important; text-align: left !important; overflow: visible !important; }
+footer.site-footer.zf > .cta-band::before, footer.site-footer.zf > .cta-band::after, footer.site-footer.zf > .cta-band .bg-paths { display: none !important; }
+footer.site-footer.zf > .cta-band > * { grid-column: 1; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+footer.site-footer.zf > .cta-band .section-label { margin: 0 0 .9rem !important; font-size: .72rem !important; letter-spacing: .16em; text-transform: uppercase; color: #b8860b !important; }
+:root body footer.site-footer.zf > .cta-band .cta-headline { margin: 0 !important; max-width: 20ch; font: 800 clamp(1.9rem, 3.6vw, 3.1rem)/.98 var(--sans, 'Inter', sans-serif) !important; letter-spacing: -.035em; text-transform: uppercase; text-wrap: balance; color: #fff !important; text-align: left !important; }
+footer.site-footer.zf > .cta-band .cta-sub { margin: 1rem 0 0 !important; max-width: 52ch; color: rgba(255,255,255,.66) !important; font-size: 1rem; text-align: left !important; }
+footer.site-footer.zf > .cta-band .hero-ctas { grid-column: 2; grid-row: 1 / span 4; align-self: end; display: flex !important; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: flex-start !important; margin: 0 !important; }
+:root body footer.site-footer.zf > .cta-band .btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.4rem !important; border-radius: 0 !important; font-size: .8rem !important; letter-spacing: .1em; box-shadow: none !important; transform: none !important; }
+:root body footer.site-footer.zf > .cta-band .btn-primary { background: #fff !important; color: #0a0a0a !important; border: 1px solid #fff !important; }
+:root body footer.site-footer.zf > .cta-band .btn-primary:hover { background: #d9d9d9 !important; border-color: #d9d9d9 !important; }
+:root body footer.site-footer.zf > .cta-band .btn-outline { min-height: 44px; padding: 0 .15rem !important; background: transparent !important; color: #fff !important; border: 0 !important; border-bottom: 2px solid #fff !important; }
+:root body footer.site-footer.zf > .cta-band .btn-outline:hover { color: #d9d9d9 !important; border-bottom-color: #d9d9d9 !important; }
+footer.site-footer.zf:has(> .cta-band) a.zf-cta { display: none !important; }
+footer.zf .zf-col h3 { color: #b8860b !important; opacity: 1 !important; }
+footer.site-footer.zf .zf-col a::after { color: #b8860b !important; }
+:root body footer.site-footer.zf .footer-legal a { color: #cbd5e1 !important; }
+@media (max-width: 860px) {
+  footer.site-footer.zf > .cta-band { grid-template-columns: minmax(0, 1fr); }
+  footer.site-footer.zf > .cta-band .hero-ctas { grid-column: 1; grid-row: auto; margin-top: 1.6rem !important; }
+}
+html:root body footer.site-footer.zf > .cta-band .cta-headline { font-weight: 800 !important; }
+html:root body footer.site-footer.zf > .cta-band .section-label { justify-content: flex-start !important; text-align: left !important; }
+footer.site-footer.zf > .cta-band .section-label::before { background: #b8860b !important; opacity: 1 !important; }

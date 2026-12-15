@@ -148,7 +148,6 @@ body.blog-pg { --bl-ink: #121212; --bl-grey: #5a5a5a; --bl-soft: #727272; --bl-r
 .blog-pg .bl-rule-h { margin: 0 0 1rem; padding-top: .8rem; border-top: 2px solid var(--bl-ink); font: 700 .78rem/1 var(--sans, 'Inter', sans-serif); letter-spacing: .1em; text-transform: uppercase; color: var(--bl-ink); text-align: left; }
 
 /* Shared page chrome on /blogs: navy and light grey instead of the site's green */
-:root body.blog-pg .site-footer.zf, :root body.blog-pg .site-footer.zf::before, :root body.blog-pg .site-footer.zf::after { background: var(--bl-navy) !important; background-image: none !important; }
 :root body.blog-pg .btn-primary { background: var(--bl-navy) !important; border-color: var(--bl-navy) !important; color: #fff !important; background-image: none !important; }
 @media (min-width: 861px) and (max-width: 1100px) {
   .bl-grid .bl-xl { grid-column: 1 / -1; grid-row: auto; }
