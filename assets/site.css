@@ -3983,3 +3983,12 @@ h1, h2, h3, h4, summary, .lede { text-wrap: balance; }
   :root body.home #reviews .rw-row { width: auto; margin-left: 0; padding: 0; }
   #reviews .rw-row .rw-card, #reviews .rw-row .rw-card.is-on { width: 100%; }
 }
+/* Nav, Dec 2026: original height, a little wider so the Blogs link fits without wrapping. */
+@media (min-width: 861px) {
+  nav#nav, nav#nav.shrink { width: min(1120px, calc(100% - 48px)) !important; }
+  nav#nav .nav-links { padding-left: clamp(1.2rem, 3vw, 3rem) !important; }
+  nav#nav .nav-links a { white-space: nowrap; }
+}
+:root body.home #reviews .rv-logos:focus-visible { outline: 2px solid #b8860b; outline-offset: 6px; border-radius: 6px; }
+/* Nav glow without green: navy + ZKK gold only. */
+:root body nav#nav::before { background-image: radial-gradient(40% 160% at 20% 0%, rgba(30,64,175,.35), transparent 70%), radial-gradient(35% 160% at 80% 100%, rgba(184,134,11,.4), transparent 70%), radial-gradient(28% 160% at 35% 100%, rgba(184,134,11,.22), transparent 70%), radial-gradient(30% 140% at 55% 10%, rgba(11,19,43,.6), transparent 70%) !important; }

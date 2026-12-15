@@ -62,6 +62,8 @@
     var hold;
     row.addEventListener('mouseenter', function () { to(0); });
     row.addEventListener('mouseleave', function () { to(1); });
+    row.addEventListener('focusin', function () { to(0); });
+    row.addEventListener('focusout', function () { to(1); });
     row.addEventListener('touchstart', function () { clearTimeout(hold); to(0); }, { passive: true });
     row.addEventListener('touchend', function () { clearTimeout(hold); hold = setTimeout(function () { to(1); }, 1600); });
     Promise.all(imgs.map(function (im) { return im.complete ? 0 : new Promise(function (r) { im.addEventListener('load', r); im.addEventListener('error', r); }); }))
