@@ -29,33 +29,44 @@
     row.appendChild(track); row.classList.add('is-belt');
   })();
 
-  /* ── Reviews "Trusted by" logos: a static row when they fit on one line, a seamless looping belt when they do not.
-        Re-checked on resize; reduced motion keeps the static (wrapping) row. ── */
+  /* ── Reviews "Trusted by" logos: an endless marquee (about 36s per lap) that eases to a stop on hover or touch.
+        The logo set is repeated until it is wider than the strip, then doubled, so the loop never shows a gap.
+        Reduced motion keeps the static wrapped grid from the HTML. ── */
   (function () {
     var row = document.querySelector('#reviews .rv-logos');
-    if (!row || reduceMotion) return;
-    var imgs = Array.prototype.slice.call(row.querySelectorAll('img')), track = null, lastW = 0;
-    function unloop() {
-      if (!track) return;
-      imgs.forEach(function (im) { row.appendChild(im); });
-      track.remove(); track = null; row.classList.remove('is-loop');
-    }
-    function loop() {
+    if (!row || reduceMotion || !row.animate) return;
+    var imgs = Array.prototype.slice.call(row.querySelectorAll('img')), track = null, anim = null, lastW = 0, rate = 1, goal = 1, raf = 0;
+    imgs.forEach(function (im) { im.loading = 'eager'; });
+    function copy(im) { var c = im.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.alt = ''; return c; }
+    function build() {
+      if (innerWidth === lastW && track) return; lastW = innerWidth;
+      if (anim) anim.cancel();
+      if (track) { imgs.forEach(function (im) { row.appendChild(im); }); track.remove(); }
       track = document.createElement('div'); track.className = 'rv-loop';
-      imgs.concat(imgs.map(function (im) { var c = im.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.alt = ''; return c; }))
-          .forEach(function (im) { im.loading = 'eager'; track.appendChild(im); });
+      imgs.forEach(function (im) { track.appendChild(im); });
       row.appendChild(track); row.classList.add('is-loop');
+      var set = track.scrollWidth, reps = Math.max(1, Math.ceil(row.clientWidth / set));
+      for (var r = 1; r < reps; r++) imgs.forEach(function (im) { track.appendChild(copy(im)); });
+      Array.prototype.slice.call(track.children).forEach(function (im) { track.appendChild(copy(im)); });   // second half, for the seamless -50% loop
+      anim = track.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 36000 * reps, iterations: Infinity });
+      anim.playbackRate = rate;
     }
-    function update() {
-      if (innerWidth === lastW) return; lastW = innerWidth;
-      unloop();
-      row.classList.add('rv-measure');   // one line, no wrapping: does it overflow?
-      var over = row.scrollWidth > row.clientWidth + 1;
-      row.classList.remove('rv-measure');
-      if (over) loop();
+    // ease the playback rate toward 0 (pause) or 1 (play) instead of stopping dead
+    function ease() {
+      rate += (goal - rate) * 0.12;
+      if (Math.abs(goal - rate) < 0.005) rate = goal;
+      if (anim) anim.playbackRate = rate;
+      raf = rate === goal ? 0 : requestAnimationFrame(ease);
     }
-    update();
-    var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(update, 150); });
+    function to(g) { goal = g; if (!raf) raf = requestAnimationFrame(ease); }
+    var hold;
+    row.addEventListener('mouseenter', function () { to(0); });
+    row.addEventListener('mouseleave', function () { to(1); });
+    row.addEventListener('touchstart', function () { clearTimeout(hold); to(0); }, { passive: true });
+    row.addEventListener('touchend', function () { clearTimeout(hold); hold = setTimeout(function () { to(1); }, 1600); });
+    Promise.all(imgs.map(function (im) { return im.complete ? 0 : new Promise(function (r) { im.addEventListener('load', r); im.addEventListener('error', r); }); }))
+      .then(build);
+    var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 150); });
   })();
 
   /* ── FAQ: smooth open/close for <details> ── */

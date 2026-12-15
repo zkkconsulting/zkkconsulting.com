@@ -3964,3 +3964,22 @@ h1, h2, h3, h4, summary, .lede { text-wrap: balance; }
 /* Review ring: cards sit side by side by transform, so the row can turn either way without reflowing */
 #reviews .rw-row { position: relative; display: block; overflow: hidden; scroll-snap-type: none; }
 #reviews .rw-row .rw-card, #reviews .rw-row .rw-card.is-on { position: absolute; top: 0; left: 0; width: var(--cw); height: 100%; margin: 0; border-width: 1px; opacity: 1; pointer-events: auto; will-change: transform; }
+
+/* Reviews "Trusted by" marquee: muted logos that come to full colour on hover, soft fades at both edges */
+:root body.home #reviews .rv-logos { justify-content: center; align-items: center; min-height: 52px; }
+:root body.home #reviews .rv-logos.is-loop { display: block; overflow: hidden; justify-content: initial;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+:root body.home #reviews .rv-loop { display: flex; align-items: center; width: max-content; height: 52px; gap: 3.2rem; padding: 0 3.2rem 0 0; animation: none; will-change: transform; }
+:root body.home #reviews .rv-logos img { filter: grayscale(1) contrast(.9); opacity: .7; transition: filter .35s ease, opacity .35s ease; }
+:root body.home #reviews .rv-logos img.mono { filter: brightness(0); opacity: .55; }
+:root body.home #reviews .rv-logos img:hover { filter: none; opacity: 1; }
+:root body.home #reviews .rv-logos img.mono:hover { filter: brightness(0); opacity: 1; }
+@media (max-width: 760px) { :root body.home #reviews .rv-loop { gap: 2.4rem; padding-right: 2.4rem; height: 44px; } }
+/* Review ring centred: three cards fill the content width exactly (one on phones), the rest wait just off-screen */
+:root body.home #reviews .rw-row { -webkit-mask-image: none; mask-image: none; padding-left: 0; padding-right: 0; }
+#reviews .rw-row .rw-card, #reviews .rw-row .rw-card.is-on { width: calc((100% - 2rem) / 3); }
+#reviews .rw-row .rw-in { width: 100%; }
+@media (max-width: 760px) {
+  :root body.home #reviews .rw-row { width: auto; margin-left: 0; padding: 0; }
+  #reviews .rw-row .rw-card, #reviews .rw-row .rw-card.is-on { width: 100%; }
+}
