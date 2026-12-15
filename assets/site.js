@@ -346,44 +346,6 @@
   });
 })();
 
-/* ── Referral price switch: every [data-price] on the page rolls to 10% off when it is on ── */
-(function () {
-  var sw = document.querySelectorAll('.ref-switch');
-  if (!sw.length) return;
-  var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap;
-  var set = function (on, quick) {
-    document.documentElement.classList.toggle('ref-on', on);
-    sw.forEach(function (b) { b.setAttribute('aria-checked', String(on)); });
-    document.querySelectorAll('[data-price]').forEach(function (el) {
-      var p = +el.getAttribute('data-price'), now = el.querySelector('.pkg-now');
-      if (!now) return;
-      var to = on ? Math.floor(p * 0.9) : p, from = +now.textContent.replace(/[^0-9]/g, '');
-      if (calm || quick) { now.textContent = fmt(to); return; }
-      var o = { v: from };
-      if (el._tw) el._tw.kill();
-      el._tw = gsap.to(o, { v: to, duration: 0.6, ease: 'power3.out', overwrite: true, onUpdate: function () { now.textContent = fmt(o.v); } });
-    });
-    // "One fixed price" under each package becomes "You save $X" (same line, so nothing moves)
-    document.querySelectorAll('.pkg .pkg-per').forEach(function (per) {
-      var pr = per.closest('.pkg').querySelector('[data-price]'); if (!pr) return;
-      if (!per.dataset.base) per.dataset.base = per.textContent;
-      var p = +pr.getAttribute('data-price');
-      per.textContent = on ? 'You save ' + fmt(p - Math.floor(p * 0.9)) : per.dataset.base;
-      per.classList.toggle('pkg-save', on);
-    });
-  };
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('.ref-switch, .ref-label');
-    if (!t) return;
-    var on = !document.documentElement.classList.contains('ref-on');
-    set(on);
-    try { localStorage.setItem('zkk-ref', on ? '1' : '0'); } catch (err) {}
-  });
-  // remember the switch across pages and visits
-  try { if (localStorage.getItem('zkk-ref') === '1') set(true, true); } catch (err) {}
-})();
-
 /* ── Home hero video: fetched after the page loads, on every device. Plays while the hero is on screen and the tab is open;
       pauses otherwise so scrolling the rest of the page stays smooth ── */
 (function () {
@@ -434,3 +396,35 @@
     add('Referral pricing on', localStorage.getItem('zkk-ref') === '1' ? 'yes' : 'no');
   } catch (e) {}
 })();
+
+/* No one-word last lines: glue each text block's last two words with a
+   no-break space. Reverted if the glued pair would overflow its box on a narrow screen. */
+(function () {
+  function glue() {
+    document.querySelectorAll('main p, main li, main td, main th, main h1, main h2, main h3, main h4, main summary, main .lede, footer p, footer li').forEach(function (el) {
+      if (el.querySelector('p, li, ul, ol, div, table')) return;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+      while (w.nextNode()) if (w.currentNode.data.trim()) nodes.push(w.currentNode);
+      var words = el.textContent.trim().split(/\s+/);
+      if (words.length < 3 || (words[words.length - 2] + words[words.length - 1]).length > 40) return;
+      var undo = function (n, old) { if (el.scrollWidth > el.clientWidth + 1) n.data = old; };
+      for (var i = nodes.length - 1; i >= 0; i--) {
+        var n = nodes[i], d = n.data.replace(/\s+$/, ''), k = d.lastIndexOf(' ');
+        if (i === nodes.length - 1 && k > -1 && d.slice(0, k).trim()) { var o = n.data; n.data = d.slice(0, k) + '\u00A0' + n.data.slice(k + 1); undo(n, o); return; }
+        if (i < nodes.length - 1 && /\s$/.test(n.data)) { var o2 = n.data; n.data = n.data.replace(/\s+$/, '\u00A0'); undo(n, o2); return; }
+        if (i < nodes.length - 1) return;
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', glue); else glue();
+})();
+
+/* Home package buttons: let the fill animation play, then follow the link (instant with reduced motion or a modifier key) */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.pkg-grid.exec .pkg-btn');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  e.preventDefault();
+  a.classList.add('go');
+  setTimeout(function () { location.href = a.href; }, 800);
+});
+window.addEventListener('pageshow', function () { document.querySelectorAll('.pkg-btn.go').forEach(function (a) { a.classList.remove('go'); }); });

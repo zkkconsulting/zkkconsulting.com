@@ -42,7 +42,7 @@
     }
 
     /* ── Text boxes: short rise + fade, staggered per row, started before they reach the fold ── */
-    var boxes = gsap.utils.toArray('.pkg, .h-tile, .h-patent, .pz-patent, .h-steps > li, .h-person, #reviews .rw-card, .pz-caps > li, .pz-terms > li, .pz-bundles > li, .smp-grid > *, .tm-grid > *, .ig-grid > *, .ig-list > *, .ig-feature, .pz-table');
+    var boxes = gsap.utils.toArray('.pkg, .h-tile, .h-patent, .pz-patent, .h-steps > li, .h-person, .pz-caps > li, .pz-terms > li, .pz-bundles > li, .smp-grid > *, .tm-grid > *, .ig-grid > *, .ig-list > *, .ig-feature, .pz-table');
     gsap.set(boxes, { autoAlpha: 0, y: 18, force3D: true, transition: 'none' });
     ScrollTrigger.batch(boxes, {
       start: 'top 96%', once: true, interval: 0.05, batchMax: 4,
