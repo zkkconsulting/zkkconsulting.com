@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=20261215y">
+  <link rel="stylesheet" href="/assets/site.css?v=20261215z">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -434,6 +434,27 @@
           new ResizeObserver(function () { if (row.offsetWidth === lastW || turning) return; lastW = row.offsetWidth; measure(); if (pos.length) paint(0); }).observe(row);
           grid.appendChild(spot); grid.appendChild(pick); grid.appendChild(row);
           measure(); show(0);
+          // Swipe the quote or the cards (touch and pen) to step through the reviews; mouse clicks stay clicks
+          var sx = null, sy = 0, swiped = false;
+          grid.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; sx = e.clientX; sy = e.clientY; swiped = false; });
+          grid.addEventListener('pointerup', function (e) {
+            if (sx === null) return;
+            var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = true; show((cur + (dx < 0 ? 1 : -1) + N) % N); restart(); }
+          });
+          grid.addEventListener('pointercancel', function () { sx = null; });
+          grid.addEventListener('click', function (e) { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
+          // Auto-advance every 7s while the section is on screen; hover, focus or a touch pauses it. Off for reduced motion.
+          var timer = 0, seen = false, held = false;
+          var tick = function () { if (seen && !held && !document.hidden && !turning) show((cur + 1) % N); };
+          var restart = function () { clearInterval(timer); if (!calm) timer = setInterval(tick, 7000); };
+          new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.35 }).observe(grid);
+          grid.addEventListener('mouseenter', function () { held = true; });
+          grid.addEventListener('mouseleave', function () { held = false; restart(); });
+          grid.addEventListener('focusin', function () { held = true; });
+          grid.addEventListener('focusout', function () { held = false; restart(); });
+          grid.addEventListener('click', restart);
+          restart();
         }
       }
       var params = new URLSearchParams(window.location.search);

@@ -4020,3 +4020,5 @@ footer.site-footer.zf .zf-col a::after { color: #b8860b !important; }
 html:root body footer.site-footer.zf > .cta-band .cta-headline { font-weight: 800 !important; }
 html:root body footer.site-footer.zf > .cta-band .section-label { justify-content: flex-start !important; text-align: left !important; }
 footer.site-footer.zf > .cta-band .section-label::before { background: #b8860b !important; opacity: 1 !important; }
+/* Reviews: let the page scroll vertically while a sideways swipe steps through the reviews (handled in index.html) */
+#reviews .rw-spot, #reviews .rw-row { touch-action: pan-y; }
