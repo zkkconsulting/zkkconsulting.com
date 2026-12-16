@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 POSTS = ROOT / 'ops/blog/posts'
 TEMPLATE = ROOT / 'insights/when-do-you-need-market-research/index.html'
 SITE = 'https://zkkconsulting.com'
-CSS_V = 16
+CSS_V = 19
 
 AUTHORS = {
     'jad': ('Jad Haddad', 'Co-Founder', '/team/#jad'),
@@ -257,7 +257,8 @@ def index(tpl, posts):
   <script>
   (function () {{
     var btns = document.querySelectorAll('.bl-tab'), items = document.querySelectorAll('.bl-front .bl-story'), empty = document.querySelector('.bl-empty');
-    btns.forEach(function (b) {{ b.addEventListener('click', function () {{
+    btns.forEach(function (b) {{ b.addEventListener('click', function (e) {{
+      if (e.detail) b.blur(); // mouse or touch: no focus ring left behind; keyboard keeps focus
       if (b.getAttribute('aria-pressed') === 'true') return;
       var f = b.getAttribute('data-filter'), shown = 0, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       btns.forEach(function (x) {{ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }});
@@ -265,6 +266,10 @@ def index(tpl, posts):
         outs.forEach(function (a) {{ a.cancel(); }});
         items.forEach(function (c) {{ var on = !f || c.getAttribute('data-cat') === f; c.hidden = !on; shown += on; }});
         empty.hidden = shown > 0;
+        // filtered view drops the mixed front-page sizes: an even grid sized to how many stories are left
+        var wrap = document.querySelector('.bl-front'), grid = document.querySelector('.bl-front .bl-grid');
+        wrap.classList.toggle('is-filtered', !!f);
+        grid.setAttribute('data-n', grid.querySelectorAll('.bl-story:not([hidden])').length);
         var bar = document.querySelector('.bl-tabs');
         if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({{ behavior: calm ? 'auto' : 'smooth', block: 'start' }});
         if (calm || !document.body.animate) return;
