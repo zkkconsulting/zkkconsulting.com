@@ -4091,3 +4091,38 @@ html:root body.home main #plans .pkg-list li.y::before { content: "\2713"; backg
 html:root body.home main #plans .pkg-list li.n { color: #9a9a94 !important; }
 html:root body.home main #plans .h-patent { border: 1px solid #d6d6cf !important; }
 html:root body.home main #plans .pkg-list li.n::before { background: none !important; color: #b5b5ae !important; }
+/* ===== Dec 16 sweep: clean inner pages like the home page ===== */
+/* S1 Nav: solid black at every scroll position, no blue/gold glow, no dots */
+html:root body nav#nav, html:root body nav#nav::before { background: #0a0a0a !important; background-image: none !important; }
+html:root body nav#nav::after { background-image: none !important; }
+/* S2 Guide and landing pages: one plain article column instead of centred boxes in alternating bands */
+html:root body.light-pg main > section:has(> .prose) { background: #f6f6f2 !important; border: 0 !important; border-top: 1px solid #e2e2dc !important; padding-top: 3.6rem !important; padding-bottom: 3.6rem !important; text-align: left !important; }
+html:root body.light-pg main > section:has(> .prose) > :is(.section-label, h2, .prose) { max-width: 760px !important; margin-left: 0 !important; margin-right: auto !important; text-align: left !important; justify-content: flex-start !important; }
+html:root body.light-pg main > section:has(> .prose) > .prose { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+html:root body.light-pg main > section:has(> .prose) > svg.bg-paths { display: none !important; }
+/* S3 Section labels: gold, not green */
+html:root body main .section-label { color: #8a6508 !important; }
+html:root body main .section-label::before { background: #b8860b !important; }
+/* S4 Cards: flat white with a thin border (no glass blur, no glow), plain gold icons */
+html:root body main :is(.card, .ig-card, .who-card) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #fff !important; border: 1px solid #d6d6cf !important; box-shadow: none !important; }
+html:root body main :is(.card, .ig-card) .h-ico { background: none !important; color: #8a6508 !important; }
+/* S5 Related guides: same left-aligned heading as the home sections; light on every page, including Samples */
+html:root body main section.related-guides { background: #ecece6 !important; background-image: none !important; }
+html:root body main section.related-guides::before, html:root body main section.related-guides::after { display: none !important; }
+html:root body main section.related-guides :is(h2, h3, p) { color: #0d1612 !important; }
+html:root body main section.related-guides .card p { color: #4a554f !important; }
+html:root body main section.related-guides > :is(.section-label, h2) { text-align: left !important; justify-content: flex-start !important; }
+/* S6 Next-step band above the footer: white with black buttons instead of dark green */
+html:root body main > section.alt.cta-band { background: #fff !important; background-image: none !important; border-top: 1px solid #e2e2dc !important; box-shadow: none !important; }
+html:root body main > section.alt.cta-band::before, html:root body main > section.alt.cta-band::after { display: none !important; }
+html:root body main > section.alt.cta-band :is(.cta-headline, .cta-sub, p) { color: #0d1612 !important; }
+html:root body main > section.alt.cta-band .btn-primary { background: #121212 !important; color: #fff !important; border-color: #121212 !important; }
+html:root body main > section.alt.cta-band .btn-outline { background: #fff !important; color: #121212 !important; border: 1px solid #121212 !important; }
+/* S7 One left edge: FAQ and Related headings sit on the left like the home sections; the guide grid uses the full width */
+html:root body main section:is(.related-guides, :has(> .faq-list), :has(> .faq)) > :is(.section-label, h2) { text-align: left !important; justify-content: flex-start !important; margin-left: 0 !important; }
+html:root body main section:is(:has(> .faq-list), :has(> .faq)) > :is(.faq-list, .faq) { margin-left: 0 !important; max-width: 760px !important; }
+html:root body main section.related-guides .related-grid, html:root body main section:has(> .section-label) > .related-grid { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+/* S8 Every inner-page section heading starts on the left edge, like the home page (no centred label + heading + intro stacks) */
+html:root body:is(.light-pg, .work-pg) main > section:not(.bp-hero):not(.light-hero):not(.cta-band) > :is(.section-label, h2, .section-intro) { text-align: left !important; justify-content: flex-start !important; margin-left: 0 !important; margin-right: auto !important; }
+html:root body:is(.light-pg, .work-pg) main > section:not(.bp-hero):not(.light-hero) > .section-intro { max-width: 640px !important; }
+html:root body:is(.light-pg, .work-pg) main > section:not(.bp-hero):not(.light-hero) > [class*="grid"] { margin-left: 0 !important; margin-right: 0 !important; max-width: none !important; }
