@@ -4174,3 +4174,9 @@ html:root body main section:not(.related-guides):not(#guides) :is(.h-tile, .ig-c
 html:root body main section:not(.related-guides):not(#guides) :is(.smp-links a, .ig-more, .pw-proof) { color: #121212 !important; text-decoration: underline !important; text-decoration-color: #b8860b !important; text-underline-offset: 4px; }
 html:root body main .card.feature-card > svg { background: none !important; border-radius: 0 !important; padding: 0 !important; stroke: #8a6508 !important; }
 html:root body main :is(.legal-toc, .legal-contact) { border-radius: 0 !important; box-shadow: none !important; background: #fff !important; border: 1px solid #d6d6cf !important; }
+/* What we research (home): one white panel split into four cells */
+html:root body main section#research:not(#x):not(.x) .h-tiles { gap: 0 !important; border: 1px solid #d6d6cf; background: #fff; }
+html:root body main section#research:not(#x):not(.x) .h-tile { border: 0 !important; border-left: 1px solid #e2e2dc !important; padding: 2rem 1.8rem !important; }
+html:root body main section#research:not(#x):not(.x) .h-tile:first-child { border-left: 0 !important; }
+html:root body main section#research .h-note a { color: #121212 !important; text-decoration: underline !important; text-decoration-color: #b8860b !important; text-underline-offset: 4px; font-weight: 600; }
+@media (max-width: 900px) { html:root body main section#research:not(#x):not(.x) .h-tile { border-left: 0 !important; border-top: 1px solid #e2e2dc !important; } html:root body main section#research:not(#x):not(.x) .h-tile:first-child { border-top: 0 !important; } }
