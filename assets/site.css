@@ -4161,3 +4161,16 @@ html:root body main #packages .pkg-stack .pkg .pkg-up::before { content: "+ "; c
 html:root body main #packages > .pz-sub a, html:root body main #packages .pkg-detail a { color: #121212 !important; text-decoration: underline !important; text-decoration-color: #b8860b !important; text-underline-offset: 4px; }
 html:root body main #packages .pz-patent { border-radius: 0 !important; box-shadow: none !important; background: #fff !important; border: 1px solid #d6d6cf !important; border-left: 3px solid #b8860b !important; }
 html:root body main #packages .pz-patent .btn-outline { border-color: #121212 !important; color: #121212 !important; border-radius: 0 !important; } html:root body main #packages .pz-patent .pkg-now { color: #121212 !important; }
+/* ===== Cards site-wide: package style (white, square, thin grey border, no shadow or blur, gold accents, no green). Black bands keep their own dark cards. ===== */
+html:root body main section:not(.related-guides):not(#guides) :is(.prose, .faq-item, .card, .card-static, .feature-card, .h-tile, .h-patent, .ig-card, .smp, .pw-card, .about-text, .legal-toc, .legal-contact) {
+  border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  background: #fff !important; background-image: none !important; border: 1px solid #d6d6cf !important; }
+html:root body main section:not(.related-guides):not(#guides) :is(.card, .h-tile, .ig-card, .smp, .pw-card):hover { border-color: #121212 !important; transform: none !important; box-shadow: none !important; }
+html:root body main section:not(.related-guides):not(#guides) :is(.card, .h-tile, .ig-card, .smp, .pw-card) .h-ico { background: none !important; border-radius: 0 !important; color: #8a6508 !important; }
+html:root body main section:not(.related-guides):not(#guides) :is(.card, .h-tile, .ig-card, .smp, .pw-card) .h-ico * { color: #8a6508 !important; }
+html:root body main section:not(.related-guides):not(#guides) :is(.ig-tag, .smp-tag, .pw-tag) { background: none !important; border-radius: 0 !important; padding: 0 !important; color: #8a6508 !important; letter-spacing: .14em; }
+html:root body main .smp-chips > * { border-radius: 0 !important; background: #fff !important; border: 1px solid #d6d6cf !important; }
+html:root body main section:not(.related-guides):not(#guides) :is(.h-tile, .ig-card, .smp, .pw-card, .card) a:not(.btn) { color: #121212 !important; }
+html:root body main section:not(.related-guides):not(#guides) :is(.smp-links a, .ig-more, .pw-proof) { color: #121212 !important; text-decoration: underline !important; text-decoration-color: #b8860b !important; text-underline-offset: 4px; }
+html:root body main .card.feature-card > svg { background: none !important; border-radius: 0 !important; padding: 0 !important; stroke: #8a6508 !important; }
+html:root body main :is(.legal-toc, .legal-contact) { border-radius: 0 !important; box-shadow: none !important; background: #fff !important; border: 1px solid #d6d6cf !important; }
