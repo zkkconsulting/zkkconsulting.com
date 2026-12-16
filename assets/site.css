@@ -4259,3 +4259,9 @@ html:root body.home main #plans .h-note a[href="/services/#prices"]:not(#x) { co
   html:root body nav#nav:not(#x) { height: 62px !important; }
   html:root body nav#nav.shrink:not(#x) { height: 52px !important; }
 }
+
+/* Reviews header (option B): small stars above the title, one calm line under it */
+html:root body.home main #reviews .rw-stars { display: flex; justify-content: center; gap: 3px; margin: 0 0 1rem; }
+html:root body.home main #reviews .rw-stars svg { display: block; width: 15px; height: 15px; }
+html:root body.home main #reviews > h2:not(#x) { margin-bottom: 0 !important; text-align: center; }
+html:root body.home main #reviews .rw-sub:not(#x) { margin: .8rem 0 2.6rem !important; text-align: center; font: 400 16px/1.5 var(--sans, 'Inter', sans-serif) !important; color: #5b645f !important; }
