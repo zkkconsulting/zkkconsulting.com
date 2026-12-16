@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=20261215z">
+  <link rel="stylesheet" href="/assets/site.css?v=20261216a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -372,68 +372,16 @@
             c.addEventListener('click', function () { show(n); });
             row.appendChild(c);
           });
-          // Picking a review rotates the row: the picked card leaves for the spotlight, the rest follow it in order and slide into place
+          // Every review except the highlighted one is shown below it, starting with the one after it
           var N = REVIEWS.length, cur = -1, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-          // The row is a ring: slot -1 (just off the left edge) is the review in the spotlight, slots 0..N-2 are visible.
-          // Picking a review turns the ring the short way round, one card-width per step, so cards only ever wrap off-screen.
-          var pos = [], step = 0, pad = 0, q = [], turning = false;
-          var x = function (v) { if (!step) measure(); return 'translateX(' + (pad + v * step) + 'px)'; };
-          var measure = function () {
-            var c = row.children[0]; if (!c.offsetWidth) return;
-            step = c.offsetWidth + (parseFloat(getComputedStyle(row).columnGap) || 16); pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
-            [].forEach.call(row.children, function (k) { k.style.height = 'auto'; });
-            var tall = Math.max.apply(null, [].map.call(row.children, function (k) { return k.offsetHeight; }));
-            [].forEach.call(row.children, function (k) { k.style.height = ''; });
-            row.style.height = tall + 'px';
-          };
-          var paint = function (anim, ease) {
-            [].forEach.call(row.children, function (c, j) {
-              c.style.transition = anim ? 'transform ' + anim + 's ' + ease : 'none';
-              c.style.transform = x(pos[j]); c.tabIndex = pos[j] < 0 ? -1 : 0; c.setAttribute('aria-hidden', String(pos[j] < 0));
-            });
-          };
-          var turn = function () {
-            if (!q.length) { turning = false; return; }
-            turning = true;
-            var dir = q.shift(), last = !q.length, firstStep = !turn.going; turn.going = !last;
-            // a card about to come in from the far side is first parked just out of view on that side
-            [].forEach.call(row.children, function (c, j) {
-              if (dir < 0 && pos[j] === -1) { pos[j] = N - 1; c.style.transition = 'none'; c.style.transform = x(N - 1); }
-            });
-            void row.offsetWidth;
-            pos = pos.map(function (p) { return dir < 0 ? p - 1 : (p + 1 > N - 2 ? -1 : p + 1); });
-            // moving right, the card leaving off the right edge becomes the spotlight; it rides out to the right before it is parked at -1
-            var ease = firstStep && last ? 'cubic-bezier(.45,0,.25,1)' : firstStep ? 'cubic-bezier(.45,0,1,1)' : last ? 'cubic-bezier(0,0,.25,1)' : 'linear';
-            var dur = firstStep && last ? .6 : .34;
-            [].forEach.call(row.children, function (c, j) {
-              c.style.transition = 'transform ' + dur + 's ' + ease;
-              c.style.transform = x(dir > 0 && pos[j] === -1 ? N - 1 : pos[j]);
-              c.tabIndex = pos[j] < 0 ? -1 : 0; c.setAttribute('aria-hidden', String(pos[j] < 0));
-            });
-            setTimeout(function () {
-              [].forEach.call(row.children, function (c, j) { if (pos[j] === -1) { c.style.transition = 'none'; c.style.transform = x(-1); } });
-              turn();
-            }, dur * 1000);
-          };
           var show = function (n) {
-            if (n === cur) return;
+            if (n === cur) return; cur = n;
             [].forEach.call(spot.children, function (f, j) { f.classList.toggle('on', j === n); f.setAttribute('aria-hidden', String(j !== n)); });
             [].forEach.call(pick.children, function (b, j) { b.setAttribute('aria-pressed', String(j === n)); });
-            if (cur < 0 || calm || turning) {
-              q = []; turning = false; turn.going = false; cur = n;
-              pos = REVIEWS.map(function (r, j) { return (j - n - 1 + N) % N; }).map(function (p) { return p === N - 1 ? -1 : p; });
-              return paint(0);
-            }
-            var left = pos[n] + 1, right = N - 1 - pos[n];
-            cur = n; turn.going = false;
-            for (var i = 0; i < Math.min(left, right); i++) q.push(left <= right ? -1 : 1);
-            turn();
+            [].forEach.call(row.children, function (c, j) { c.hidden = j === n; c.style.order = (j - n - 1 + N) % N; });
           };
-          // lay the ring out whenever the row gets or changes its width (first render, resize, font load)
-          var lastW = 0;
-          new ResizeObserver(function () { if (row.offsetWidth === lastW || turning) return; lastW = row.offsetWidth; measure(); if (pos.length) paint(0); }).observe(row);
           grid.appendChild(spot); grid.appendChild(pick); grid.appendChild(row);
-          measure(); show(0);
+          show(0);
           // Swipe the quote or the cards (touch and pen) to step through the reviews; mouse clicks stay clicks
           var sx = null, sy = 0, swiped = false;
           grid.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; sx = e.clientX; sy = e.clientY; swiped = false; });
@@ -446,7 +394,7 @@
           grid.addEventListener('click', function (e) { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
           // Auto-advance every 7s while the section is on screen; hover, focus or a touch pauses it. Off for reduced motion.
           var timer = 0, seen = false, held = false;
-          var tick = function () { if (seen && !held && !document.hidden && !turning) show((cur + 1) % N); };
+          var tick = function () { if (seen && !held && !document.hidden) show((cur + 1) % N); };
           var restart = function () { clearInterval(timer); if (!calm) timer = setInterval(tick, 7000); };
           new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.35 }).observe(grid);
           grid.addEventListener('mouseenter', function () { held = true; });
