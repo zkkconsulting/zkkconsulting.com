@@ -4252,3 +4252,11 @@ html:root body main .hero-ctas:not(#x) a.btn:not(.btn-primary):not(#x):hover { b
   html:root body.home main #research .h-note a { font-weight: 500 !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px !important; }
   html:root body.home main #research .h-note a[href="/services/"] { display: block; width: fit-content; margin-top: .9rem; font-weight: 600 !important; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; text-decoration-thickness: 2px !important; text-underline-offset: 6px !important; }
 }
+/* See pricing hero button in gold */
+html:root body main .hero-ctas:not(#x) a.btn:not(.btn-primary):not(#x):not(#y) { background: #b8860b !important; color: #0a0a0a !important; -webkit-text-fill-color: #0a0a0a !important; border-color: #b8860b !important; }
+html:root body main .hero-ctas:not(#x) a.btn:not(.btn-primary):not(#x):not(#y):hover { background: #a27607 !important; border-color: #a27607 !important; }
+/* Desktop nav bar a little thicker */
+@media (min-width: 861px) {
+  html:root body nav#nav:not(#x) { height: 62px !important; }
+  html:root body nav#nav.shrink:not(#x) { height: 52px !important; }
+}
