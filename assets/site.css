@@ -4066,8 +4066,6 @@ footer.site-footer.zf > .cta-band .section-label::before { background: #b8860b !
 html:root body.home main section#research .h-tiles .h-tile.h-tile { background: #fff !important; border: 1px solid #d6d6cf !important; box-shadow: 0 1px 2px rgba(0,0,0,.05) !important; }
 html:root body.home main section#research .h-tile svg { color: #8a6508 !important; stroke: #8a6508 !important; }
 html:root body.home main section#research .h-note { margin-top: .75rem !important; }
-/* Bold uppercase headings only on the black bands (How it works, Packages); light sections keep their normal headings */
-html:root body.home main section#how > h2, html:root body.home main section#plans > h2 { font-family: Inter, sans-serif !important; font-weight: 800 !important; text-transform: uppercase !important; letter-spacing: -.025em !important; line-height: .98 !important; font-size: clamp(2rem, 3.4vw, 3rem) !important; }
 /* 09 How it works: black band like the footer */
 html:root body.home main #how { background: #0a0a0a !important; padding-top: 5rem !important; padding-bottom: 5rem !important; box-shadow: 0 0 0 100vmax #0a0a0a; clip-path: inset(0 -100vmax); }
 html:root body.home main #how, html:root body.home main #how * { color: #fff !important; border-color: rgba(255,255,255,.18) !important; }
@@ -4077,24 +4075,19 @@ html:root body.home main #how .bg-paths { opacity: .25; }
 html:root body .btn, html:root body a.btn, html:root body button.btn { border-radius: 0 !important; text-transform: uppercase !important; letter-spacing: .14em !important; font-weight: 600 !important; font-size: .78rem !important; }
 html:root body main .btn-primary { background: #0a0a0a !important; color: #fff !important; border-color: #0a0a0a !important; }
 html:root body main section.bp-hero .btn-primary { background: #fff !important; color: #0a0a0a !important; border-color: #fff !important; }
-/* Packages: black band in the How it works style (outlined dark cards, white text, gold accents) */
-html:root body.home main #plans { background: #0a0a0a !important; padding-top: 5rem !important; padding-bottom: 5rem !important; box-shadow: 0 0 0 100vmax #0a0a0a; clip-path: inset(0 -100vmax); }
+/* Packages: a clean white section in the How it works layout (outlined cards, square buttons, plain ticks) */
+html:root body.home main #plans { background: #fff !important; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
 html:root body.home main #plans::before, html:root body.home main #plans::after { display: none !important; }
-html:root body.home main #plans, html:root body.home main #plans * { color: #fff !important; border-color: rgba(255,255,255,.18) !important; }
-html:root body.home main #plans :is(.pkg, .pkg-top, .h-patent) { background: transparent !important; box-shadow: none !important; }
-html:root body.home main #plans .pkg { border: 1px solid rgba(255,255,255,.18) !important; }
-html:root body.home main #plans .pkg.feat { border-color: rgba(255,255,255,.55) !important; }
-html:root body.home main #plans :is(.pkg-line, .pkg-per, .h-note) { color: rgba(255,255,255,.66) !important; }
-html:root body.home main #plans .pkg-list li.n { color: rgba(255,255,255,.38) !important; }
-html:root body.home main #plans .pkg-ico { background: rgba(255,255,255,.08) !important; }
-html:root body.home main #plans .pkg-ico svg { stroke: #fff !important; }
-html:root body.home main #plans .pkg-badge { background: #b8860b !important; color: #0a0a0a !important; }
-html:root body.home main #plans .pkg-btn { background: transparent !important; border: 1px solid rgba(255,255,255,.55) !important; color: #fff !important; }
-html:root body.home main #plans .pkg.feat .pkg-btn { background: #fff !important; color: #0a0a0a !important; border-color: #fff !important; }
-html:root body.home main #plans .h-patent { border: 1px solid rgba(255,255,255,.18) !important; }
-html:root body.home main #plans .h-note a { text-decoration: underline; text-decoration-color: #b8860b; text-underline-offset: 4px; }
-html:root body.home main #plans .bg-paths { opacity: .25; }
-html:root body.home main #plans .pkg-ico { background: transparent !important; }
+html:root body.home main #plans :is(.pkg, .pkg-top, .h-patent) { background: #fff !important; box-shadow: none !important; }
+html:root body.home main #plans .pkg { border: 1px solid #d6d6cf !important; }
+html:root body.home main #plans .pkg.feat { border-color: #121212 !important; }
 html:root body.home main #plans .pkg-top { border: 0 !important; }
-html:root body.home main #plans .pkg-btn { border-radius: 0 !important; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem !important; }
-html:root body.home main #plans .pkg-list li.y::before { background-color: rgba(184,134,11,.18) !important; color: #e0b44a !important; }
+html:root body.home main #plans .pkg-ico { background: transparent !important; }
+html:root body.home main #plans .pkg-ico svg { stroke: #121212 !important; }
+html:root body.home main #plans .pkg-badge { background: #b8860b !important; color: #fff !important; }
+html:root body.home main #plans .pkg-btn { border-radius: 0 !important; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem !important; background: #fff !important; color: #121212 !important; border: 1px solid #121212 !important; }
+html:root body.home main #plans .pkg.feat .pkg-btn { background: #121212 !important; color: #fff !important; }
+html:root body.home main #plans .pkg-list li.y::before { content: "\2713"; background: none !important; color: #8a6508 !important; font-weight: 700; }
+html:root body.home main #plans .pkg-list li.n { color: #9a9a94 !important; }
+html:root body.home main #plans .h-patent { border: 1px solid #d6d6cf !important; }
+html:root body.home main #plans .pkg-list li.n::before { background: none !important; color: #b5b5ae !important; }
