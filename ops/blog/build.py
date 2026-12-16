@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 POSTS = ROOT / 'ops/blog/posts'
 TEMPLATE = ROOT / 'insights/when-do-you-need-market-research/index.html'
 SITE = 'https://zkkconsulting.com'
-CSS_V = 21
+CSS_V = 23
 
 AUTHORS = {
     'jad': ('Jad Haddad', 'Co-Founder', '/team/#jad'),
@@ -120,7 +120,7 @@ def pic(p, w, eager=False, sizes=None):
 def byline(p, link=False):
     e = html.escape
     more = f' <a class="bl-more" href="{p["profile"]}">Read more <span aria-hidden="true">&rarr;</span></a>' if link else ''
-    return f'<p class="bl-by">By <strong>{e(p["name"])}</strong>, {e(p["role"])}, ZKK Consulting{more}</p>'
+    return f'<p class="bl-by">By <strong>{e(p["name"])}</strong>, {e(p["role"])}, ZKK&nbsp;Consulting{more}</p>'
 
 
 def dates(p):
@@ -136,7 +136,7 @@ def inline_figure(p):
     e = html.escape
     q = {'image': p['inline'], 'image_alt': p['inline_alt'], 'image_params': p.get('inline_params', ''), 'image_pos': p.get('inline_pos', '')}
     fig = (f'<figure class="bl-infig">{pic(q, 1400, sizes="(max-width: 860px) 100vw, 720px")}'
-           f'<figcaption>{e(p["inline_alt"])}. <span>Photo: Unsplash</span></figcaption></figure>\n')
+           f'<figcaption>{e(p["inline_alt"])}. <span>Source: Unsplash</span></figcaption></figure>\n')
     parts = p['body_html'].split('<h2>')
     if len(parts) < 4:
         return p['body_html'] + '\n' + fig
@@ -174,7 +174,7 @@ def article(tpl, p, posts):
         </header>
         <figure class="bl-fig">
           {pic(p, 1600, eager=True, sizes="(max-width: 860px) 100vw, 780px")}
-          <figcaption>{e(p["image_alt"])}. <span>Photo: Unsplash</span></figcaption>
+          <figcaption>{e(p["image_alt"])}. <span>Source: Unsplash</span></figcaption>
         </figure>
         <article class="bl-body">
 {inline_figure(p)}

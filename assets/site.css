@@ -4191,3 +4191,34 @@ html:root body main section#research .h-tile p { color: rgba(255,255,255,.82) !i
 html:root body main section#research .h-tile svg { stroke: #e0b44a !important; color: #e0b44a !important; }
 @media (prefers-reduced-motion: reduce) { html:root body main section#research .h-tile .h-ph { transition: none; } html:root body main section#research .h-tile:hover .h-ph { transform: none; } }
 @media (max-width: 900px) { html:root body main section#research:not(#x):not(.x) .h-tile { min-height: 260px; } }
+
+/* Phones: nav keeps its original floating pill / rounded-bottom shape (drawn by ::before); only the colour is solid black */
+@media (max-width: 860px) { html:root body nav#nav, html:root body nav#nav.shrink, html:root body nav#nav.on-hero { background: transparent !important; } }
+/* Reviews: crisp vector stars */
+#reviews .rw-score { display: inline-flex; gap: 4px; font-size: 0; letter-spacing: 0; }
+#reviews .rw-score svg { display: block; width: 22px; height: 22px; }
+/* Phones: Latest from ZKK Insights on one line, All briefings under it */
+@media (max-width: 640px) {
+  #latest .zl-head { flex-direction: column; align-items: flex-start; gap: .7rem; }
+  :root body.home #latest .zl-head h2 { font-size: clamp(1.35rem, 6.6vw, 1.9rem) !important; white-space: nowrap; }
+  #latest .zl-head a { padding-top: 0; }
+}
+/* Phones: hero fills the screen; only the next section's blank white top peeks below it, never its text
+   (Safari can show more than 100svh at load, so the gap up to 100lvh is added to the next section's top padding) */
+@media (max-width: 760px) {
+  :root body main > :is(section.bp-hero, section.hero-paper) + section { padding-top: calc(80px + 100lvh - 100svh) !important; }
+}
+/* Book a call buttons: same roundness as the phone nav bar */
+html:root body a.btn.btn[href^="/intake"]:not(#x):not(#y) { border-radius: 26px !important; }
+/* ── Phone type and sizing rules: labels never under 12px, buttons 48px tall with 12.5px text,
+      card text 15px, tap targets 44px, readable line height ── */
+@media (max-width: 760px) {
+  html:root body :is(.cred-label, .bl-tab, .eyebrow, .lm-kicker, .bl-kick, .bl-cad, .pv-tag, .pw-tag, .pv-role, .zl-k, .bl-cta-k:not(#x), .bl-mast-date, .zf-follow-label, .zf-col h3, small) { font-size: 12px !important; }
+  html:root body main :is(.hero-ctas) { display: flex !important; flex-wrap: wrap !important; gap: 10px !important; }
+  html:root body main .hero-ctas:not(#x) .btn.btn:not(#x) { flex: 1 1 auto; min-height: 48px !important; font-size: 12.5px !important; letter-spacing: .08em !important; padding: 0 1.1rem !important; justify-content: center; }
+  html:root body main .hero-ctas:not(#x) .btn span.sm:not(#x) { font-size: inherit !important; }
+  html:root body main :is(.zl-dek, .pw-desc, .smp-note, .fstep-sub, .h-tile p, .card p, .ig-card p) { font-size: 15px !important; line-height: 1.55 !important; }
+  html:root body .rv-note { font-size: 14px !important; }
+  html:root body main .prose p, html:root body.blog-pg .bl-body p { line-height: 1.65; }
+  html:root body :is(.bl-rail-all, .zf-col a) { display: inline-block; padding: .45rem 0; }
+}

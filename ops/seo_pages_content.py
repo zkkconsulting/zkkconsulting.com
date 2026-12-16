@@ -183,7 +183,7 @@ dict(
 <li><strong>Who does the work?</strong> At larger firms the people who pitch are not always the people who research.</li>
 </ul>
 <p>We wrote a longer list in <a href="/insights/questions-to-ask-a-research-consultant/">questions to ask a research consultant</a>, and a comparison with doing it yourself in <a href="/insights/consultant-vs-diy-ai-research/">consultant vs DIY and AI research</a>.</p>'''),
-('Process', 'How an engagement runs', '''<ol>
+('Process', 'How it works', '''<ol>
 <li><strong>Free call.</strong> The decision you face and what would answer it.</li>
 <li><strong>Statement of work.</strong> Deliverables, a fixed price and a timeline, agreed before work starts.</li>
 <li><strong>Research.</strong> Sources and assumptions written down throughout.</li>

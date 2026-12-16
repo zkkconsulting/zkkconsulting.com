@@ -185,3 +185,10 @@ body.blog-pg { --bl-ink: #121212; --bl-grey: #5a5a5a; --bl-soft: #727272; --bl-r
   .bl-front.is-filtered .bl-grid > .bl-story:not([hidden]) { display: flex !important; flex-direction: column; gap: .8rem; }
   .bl-front.is-filtered .bl-grid .bl-story-img { order: 0 !important; width: 100%; aspect-ratio: 3 / 2 !important; }
 }
+/* Photo credit: smaller, reads SOURCE */
+.blog-pg :is(.bl-fig, .bl-infig) figcaption { font-size: .74rem; }
+.blog-pg :is(.bl-fig, .bl-infig) figcaption span { font-size: .6rem; }
+/* Phones: byline on one line, Read more below it */
+@media (max-width: 640px) { .blog-pg .bl-by .bl-more { display: block; margin: .3rem 0 0; } }
+.blog-pg :is(.bl-fig, .bl-infig) figcaption span { font-size: .66rem; }
+@media (max-width: 640px) { .blog-pg .bl-by { font-size: .875rem; } }
