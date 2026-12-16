@@ -4147,3 +4147,17 @@ html:root body main section#guides .ig-tag { background: rgba(184,134,11,.16) !i
 html:root body main section#guides .h-ico { background: rgba(255,255,255,.06) !important; color: #e0b44a !important; }
 html:root body main section#guides .h-ico * { color: #e0b44a !important; }
 html:root body main section#guides .ig-more { color: #fff !important; border-bottom: 1px solid #b8860b; align-self: flex-start; width: fit-content; }
+/* Services packages: clean style to match home (flat square boxes, plain gold ticks, no green, square buttons) */
+html:root body main #packages .pkg-stack .pkg.pkg-row { border-radius: 0 !important; box-shadow: none !important; background: #fff !important; border: 1px solid #d6d6cf !important; padding: 0 !important; overflow: hidden; }
+html:root body main #packages .pkg-stack .pkg.pkg-row.feat { border-color: #121212 !important; }
+html:root body main #packages .pkg-stack .pkg-side { border-radius: 0 !important; box-shadow: none !important; background: #fff !important; border: 0 !important; border-right: 1px solid #e2e2dc !important; margin: 0 !important; }
+html:root body main #packages .pkg-stack .pkg-badge { background: #b8860b !important; color: #fff !important; border-radius: 0 !important; }
+html:root body main #packages .pkg-stack .pkg-btn { border-radius: 0 !important; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem !important; font-weight: 600 !important; background: #fff !important; color: #121212 !important; border: 1px solid #121212 !important; }
+html:root body main #packages .pkg-stack .pkg.feat .pkg-btn { background: #121212 !important; color: #fff !important; }
+html:root body main #packages .pkg-stack .pkg-lead { color: #8a6508 !important; text-transform: uppercase; letter-spacing: .14em; font-size: .72rem !important; font-weight: 700 !important; }
+html:root body main #packages .pkg-stack .pkg-detail li::before { background: none !important; color: #8a6508 !important; font-weight: 700; }
+html:root body main #packages .pkg-stack .pkg .pkg-up { background: none !important; border-radius: 0 !important; border-top: 1px solid #e2e2dc; padding: 1rem 0 0 !important; color: #121212 !important; font-weight: 600 !important; }
+html:root body main #packages .pkg-stack .pkg .pkg-up::before { content: "+ "; color: #b8860b; }
+html:root body main #packages > .pz-sub a, html:root body main #packages .pkg-detail a { color: #121212 !important; text-decoration: underline !important; text-decoration-color: #b8860b !important; text-underline-offset: 4px; }
+html:root body main #packages .pz-patent { border-radius: 0 !important; box-shadow: none !important; background: #fff !important; border: 1px solid #d6d6cf !important; border-left: 3px solid #b8860b !important; }
+html:root body main #packages .pz-patent .btn-outline { border-color: #121212 !important; color: #121212 !important; border-radius: 0 !important; } html:root body main #packages .pz-patent .pkg-now { color: #121212 !important; }
