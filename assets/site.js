@@ -29,7 +29,7 @@
     row.appendChild(track); row.classList.add('is-belt');
   })();
 
-  /* ── Reviews "Trusted by" logos: an endless marquee (about 36s per lap) that eases to a stop on hover or touch.
+  /* ── Reviews "Trusted by" logos: an endless marquee (about 36s per lap) that eases to a stop only on keyboard focus.
         The logo set is repeated until it is wider than the strip, then doubled, so the loop never shows a gap.
         Reduced motion keeps the static wrapped grid from the HTML. ── */
   (function () {
@@ -59,13 +59,9 @@
       raf = rate === goal ? 0 : requestAnimationFrame(ease);
     }
     function to(g) { goal = g; if (!raf) raf = requestAnimationFrame(ease); }
-    var hold;
-    row.addEventListener('mouseenter', function () { to(0); });
-    row.addEventListener('mouseleave', function () { to(1); });
+    // no hover or touch pause; keyboard focus still pauses it (moving content must stop on focus)
     row.addEventListener('focusin', function () { to(0); });
     row.addEventListener('focusout', function () { to(1); });
-    row.addEventListener('touchstart', function () { clearTimeout(hold); to(0); }, { passive: true });
-    row.addEventListener('touchend', function () { clearTimeout(hold); hold = setTimeout(function () { to(1); }, 1600); });
     Promise.all(imgs.map(function (im) { return im.complete ? 0 : new Promise(function (r) { im.addEventListener('load', r); im.addEventListener('error', r); }); }))
       .then(build);
     var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 150); });

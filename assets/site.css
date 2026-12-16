@@ -3557,7 +3557,6 @@ body.light-pg .pkg { min-height: 0; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 :root body.home #reviews .rv-loop { display: flex; align-items: center; width: max-content; gap: 3rem; padding: .4rem 3rem .6rem 0; animation: beltMove 30s linear infinite; will-change: transform; }
 :root body.home #reviews .rv-loop img { flex: 0 0 auto; }
-:root body.home #reviews .rv-logos.is-loop:hover .rv-loop { animation-play-state: paused; }
 @media (max-width: 760px) { :root body.home #reviews .rv-logos.is-loop { width: 100vw; margin: 0 calc(50% - 50vw); } :root body.home #reviews .rv-loop { gap: 2.4rem; padding-right: 2.4rem; animation-duration: 26s; } }
 @keyframes beltMove { to { transform: translateX(-50%); } }
 
@@ -3972,8 +3971,6 @@ h1, h2, h3, h4, summary, .lede { text-wrap: balance; }
 :root body.home #reviews .rv-loop { display: flex; align-items: center; width: max-content; height: 52px; gap: 3.2rem; padding: 0 3.2rem 0 0; animation: none; will-change: transform; }
 :root body.home #reviews .rv-logos img { filter: grayscale(1) contrast(.9); opacity: .7; transition: filter .35s ease, opacity .35s ease; }
 :root body.home #reviews .rv-logos img.mono { filter: brightness(0); opacity: .55; }
-:root body.home #reviews .rv-logos img:hover { filter: none; opacity: 1; }
-:root body.home #reviews .rv-logos img.mono:hover { filter: brightness(0); opacity: 1; }
 @media (max-width: 760px) { :root body.home #reviews .rv-loop { gap: 2.4rem; padding-right: 2.4rem; height: 44px; } }
 /* Review ring centred: three cards fill the content width exactly (one on phones), the rest wait just off-screen */
 :root body.home #reviews .rw-row { -webkit-mask-image: none; mask-image: none; padding-left: 0; padding-right: 0; }
@@ -4024,7 +4021,7 @@ footer.site-footer.zf > .cta-band .section-label::before { background: #b8860b !
 #reviews .rw-spot, #reviews .rw-row { touch-action: pan-y; }
 /* Reviews: all the other reviews sit under the highlighted one (no ring, nothing left out) */
 :root body.home #reviews .rw-row { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; height: auto !important; overflow: visible !important; width: auto !important; margin-left: 0 !important; padding: 0 !important; }
-:root body.home #reviews .rw-row .rw-card { position: static !important; width: auto !important; height: auto !important; transform: none !important; transition: border-color .2s, box-shadow .2s !important; }
+:root body.home #reviews .rw-row .rw-card { position: static !important; width: auto !important; height: auto !important; transform: none; transition: border-color .2s, box-shadow .2s !important; }
 :root body.home #reviews .rw-row .rw-card[hidden] { display: none !important; }
 :root body.home #reviews .rw-row .rw-q { -webkit-line-clamp: 5; }
 @media (max-width: 760px) {
@@ -4036,7 +4033,7 @@ footer.site-footer.zf > .cta-band .section-label::before { background: #b8860b !
 /* 01 Latest from ZKK Insights (markup written by ops/blog/build.py) */
 :root body.home #latest { padding-top: 4.5rem; padding-bottom: 4.5rem; }
 #latest .zl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-top: 2px solid #121212; padding-top: .9rem; margin-bottom: 1.6rem; }
-:root body.home #latest .zl-head h2 { margin: 0 !important; text-align: left !important; font: 800 clamp(1.7rem, 3.2vw, 3rem)/.98 Inter, sans-serif !important; letter-spacing: -.025em; text-transform: uppercase; color: #121212 !important; }
+:root body.home #latest .zl-head h2 { margin: 0 !important; text-align: left !important; font-size: clamp(1.9rem, 2.8vw, 2.6rem) !important; line-height: 1.12 !important; color: #0d1612 !important; }
 #latest .zl-head a { flex: none; white-space: nowrap; font: 600 .78rem Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #121212; text-decoration: none; border-bottom: 2px solid #121212; padding: .6rem 0 .2rem; }
 #latest .zl-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 0 2.2rem; }
 #latest img { display: block; width: 100%; height: auto; object-fit: cover; }
@@ -4069,8 +4066,8 @@ footer.site-footer.zf > .cta-band .section-label::before { background: #b8860b !
 html:root body.home main section#research .h-tiles .h-tile.h-tile { background: #fff !important; border: 1px solid #d6d6cf !important; box-shadow: 0 1px 2px rgba(0,0,0,.05) !important; }
 html:root body.home main section#research .h-tile svg { color: #8a6508 !important; stroke: #8a6508 !important; }
 html:root body.home main section#research .h-note { margin-top: .75rem !important; }
-/* 07 + 11 Section headings in the footer's bold style (home, services, insights) */
-html:root body.home main section.hs > h2, html:root body.home .h-people-wrap h2, html:root body main section.pz-sec > h2 { font-family: Inter, sans-serif !important; font-weight: 800 !important; text-transform: uppercase !important; letter-spacing: -.025em !important; line-height: .98 !important; font-size: clamp(2rem, 3.4vw, 3rem) !important; }
+/* Bold uppercase headings only on the black bands (How it works, Packages); light sections keep their normal headings */
+html:root body.home main section#how > h2, html:root body.home main section#plans > h2 { font-family: Inter, sans-serif !important; font-weight: 800 !important; text-transform: uppercase !important; letter-spacing: -.025em !important; line-height: .98 !important; font-size: clamp(2rem, 3.4vw, 3rem) !important; }
 /* 09 How it works: black band like the footer */
 html:root body.home main #how { background: #0a0a0a !important; padding-top: 5rem !important; padding-bottom: 5rem !important; box-shadow: 0 0 0 100vmax #0a0a0a; clip-path: inset(0 -100vmax); }
 html:root body.home main #how, html:root body.home main #how * { color: #fff !important; border-color: rgba(255,255,255,.18) !important; }
@@ -4080,3 +4077,24 @@ html:root body.home main #how .bg-paths { opacity: .25; }
 html:root body .btn, html:root body a.btn, html:root body button.btn { border-radius: 0 !important; text-transform: uppercase !important; letter-spacing: .14em !important; font-weight: 600 !important; font-size: .78rem !important; }
 html:root body main .btn-primary { background: #0a0a0a !important; color: #fff !important; border-color: #0a0a0a !important; }
 html:root body main section.bp-hero .btn-primary { background: #fff !important; color: #0a0a0a !important; border-color: #fff !important; }
+/* Packages: black band in the How it works style (outlined dark cards, white text, gold accents) */
+html:root body.home main #plans { background: #0a0a0a !important; padding-top: 5rem !important; padding-bottom: 5rem !important; box-shadow: 0 0 0 100vmax #0a0a0a; clip-path: inset(0 -100vmax); }
+html:root body.home main #plans::before, html:root body.home main #plans::after { display: none !important; }
+html:root body.home main #plans, html:root body.home main #plans * { color: #fff !important; border-color: rgba(255,255,255,.18) !important; }
+html:root body.home main #plans :is(.pkg, .pkg-top, .h-patent) { background: transparent !important; box-shadow: none !important; }
+html:root body.home main #plans .pkg { border: 1px solid rgba(255,255,255,.18) !important; }
+html:root body.home main #plans .pkg.feat { border-color: rgba(255,255,255,.55) !important; }
+html:root body.home main #plans :is(.pkg-line, .pkg-per, .h-note) { color: rgba(255,255,255,.66) !important; }
+html:root body.home main #plans .pkg-list li.n { color: rgba(255,255,255,.38) !important; }
+html:root body.home main #plans .pkg-ico { background: rgba(255,255,255,.08) !important; }
+html:root body.home main #plans .pkg-ico svg { stroke: #fff !important; }
+html:root body.home main #plans .pkg-badge { background: #b8860b !important; color: #0a0a0a !important; }
+html:root body.home main #plans .pkg-btn { background: transparent !important; border: 1px solid rgba(255,255,255,.55) !important; color: #fff !important; }
+html:root body.home main #plans .pkg.feat .pkg-btn { background: #fff !important; color: #0a0a0a !important; border-color: #fff !important; }
+html:root body.home main #plans .h-patent { border: 1px solid rgba(255,255,255,.18) !important; }
+html:root body.home main #plans .h-note a { text-decoration: underline; text-decoration-color: #b8860b; text-underline-offset: 4px; }
+html:root body.home main #plans .bg-paths { opacity: .25; }
+html:root body.home main #plans .pkg-ico { background: transparent !important; }
+html:root body.home main #plans .pkg-top { border: 0 !important; }
+html:root body.home main #plans .pkg-btn { border-radius: 0 !important; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem !important; }
+html:root body.home main #plans .pkg-list li.y::before { background-color: rgba(184,134,11,.18) !important; color: #e0b44a !important; }
