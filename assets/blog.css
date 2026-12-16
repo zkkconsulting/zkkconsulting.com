@@ -153,3 +153,10 @@ body.blog-pg { --bl-ink: #121212; --bl-grey: #5a5a5a; --bl-soft: #727272; --bl-r
   .bl-grid .bl-xl { grid-column: 1 / -1; grid-row: auto; }
   .bl-grid :is(.bl-s, .bl-m5, .bl-m4, .bl-t) { grid-column: span 6; }
 }
+/* NYT-style section bar: thin rule over a heavy rule, short uppercase names split by thin dividers */
+.bl-tabs { border-top: 1px solid var(--bl-ink); border-bottom: 3px double var(--bl-ink); margin-bottom: 2.2rem; }
+.bl-tabs ul { gap: 0; }
+.bl-tabs li + li { border-left: 1px solid var(--bl-rule); }
+.bl-tab { padding: .8rem 1.4rem .7rem; border-bottom: 0; font: 600 .74rem/1 var(--sans, 'Inter', sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #5a5a5a; transition: color .25s ease; }
+.bl-tab[aria-pressed="true"] { color: var(--bl-ink); font-weight: 700; border-bottom: 0; box-shadow: inset 0 -2px 0 #b8860b; }
+@media (max-width: 860px) { .bl-tab { padding: .8rem 1rem .7rem; } .bl-tabs ul { justify-content: flex-start; } }

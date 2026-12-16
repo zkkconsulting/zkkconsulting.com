@@ -4134,3 +4134,16 @@ html:root body .deposit-strip svg { stroke: #8a6508 !important; }
   html:root body #guides .ig-grid > :is(:nth-child(1), :nth-child(2), :nth-child(5), :nth-child(7)) h2 { font-size: 1.55rem !important; line-height: 1.2 !important; max-width: 24ch; }
   html:root body #guides .ig-grid > :is(:nth-child(1), :nth-child(2), :nth-child(5), :nth-child(7)) p { font-size: 1rem !important; max-width: 52ch; }
 }
+/* Guides: black and gold band (like How it works) */
+html:root body main section#guides { background: #0a0a0a !important; background-image: none !important; box-shadow: 0 0 0 100vmax #0a0a0a; clip-path: inset(0 -100vmax); border: 0 !important; }
+html:root body main section#guides::before, html:root body main section#guides::after, html:root body main section#guides > svg.bg-paths { display: none !important; }
+html:root body main section#guides > :is(h2, .pz-sub) { color: #fff !important; }
+html:root body main section#guides > .pz-sub { color: rgba(255,255,255,.66) !important; }
+html:root body main section#guides .ig-card { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; border: 1px solid rgba(255,255,255,.18) !important; transition: border-color .2s !important; }
+html:root body main section#guides .ig-card:hover { border-color: #b8860b !important; transform: none !important; }
+html:root body main section#guides .ig-card h2 { color: #fff !important; }
+html:root body main section#guides .ig-card p { color: rgba(255,255,255,.66) !important; }
+html:root body main section#guides .ig-tag { background: rgba(184,134,11,.16) !important; color: #e0b44a !important; }
+html:root body main section#guides .h-ico { background: rgba(255,255,255,.06) !important; color: #e0b44a !important; }
+html:root body main section#guides .h-ico * { color: #e0b44a !important; }
+html:root body main section#guides .ig-more { color: #fff !important; border-bottom: 1px solid #b8860b; align-self: flex-start; width: fit-content; }

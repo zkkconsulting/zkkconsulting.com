@@ -28,9 +28,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/blueprint.css?v=7">
-  <link rel="stylesheet" href="/assets/site.css?v=20261216q">
+  <link rel="stylesheet" href="/assets/site.css?v=20261216s">
   <link rel="stylesheet" href="/assets/prose.css?v=20261113a">
-  <link rel="stylesheet" href="/assets/blog.css?v=15">
+  <link rel="stylesheet" href="/assets/blog.css?v=16">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,7 +88,7 @@
         <h1>Insights &amp; Briefings</h1>
         <p class="bl-mast-sub">Research-backed intelligence on markets, capital and emerging tech. Every source listed.</p>
       </header>
-      <div class="bl-tabs" role="group" aria-label="Filter by category"><ul><li><button type="button" class="bl-tab" data-filter="" aria-pressed="true">All Briefings</button></li><li><button type="button" class="bl-tab" data-filter="Weekly News Digest" aria-pressed="false">Weekly News Digest</button></li><li><button type="button" class="bl-tab" data-filter="Capital &amp; M&amp;A" aria-pressed="false">Capital &amp; M&amp;A</button></li><li><button type="button" class="bl-tab" data-filter="Medtech &amp; FDA" aria-pressed="false">Medtech &amp; FDA</button></li><li><button type="button" class="bl-tab" data-filter="Tech &amp; IP Strategy" aria-pressed="false">Tech &amp; IP Strategy</button></li></ul></div>
+      <div class="bl-tabs" role="group" aria-label="Filter by category"><ul><li><button type="button" class="bl-tab" data-filter="" aria-pressed="true">All</button></li><li><button type="button" class="bl-tab" data-filter="Weekly News Digest" aria-pressed="false">Weekly</button></li><li><button type="button" class="bl-tab" data-filter="Capital &amp; M&amp;A" aria-pressed="false">Economy</button></li><li><button type="button" class="bl-tab" data-filter="Medtech &amp; FDA" aria-pressed="false">Health &amp; FDA</button></li><li><button type="button" class="bl-tab" data-filter="Tech &amp; IP Strategy" aria-pressed="false">Tech &amp; IP</button></li></ul></div>
       <article class="bl-story bl-lead" data-cat="Weekly News Digest">
         <div class="bl-lead-text">
           <p class="bl-kick">Weekly News Digest</p>
@@ -172,10 +172,23 @@
   (function () {
     var btns = document.querySelectorAll('.bl-tab'), items = document.querySelectorAll('.bl-front .bl-story'), empty = document.querySelector('.bl-empty');
     btns.forEach(function (b) { b.addEventListener('click', function () {
-      var f = b.getAttribute('data-filter'), shown = 0;
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      var f = b.getAttribute('data-filter'), shown = 0, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      items.forEach(function (c) { var on = !f || c.getAttribute('data-cat') === f; c.hidden = !on; shown += on; });
-      empty.hidden = shown > 0;
+      var outs = [], swap = function () {
+        outs.forEach(function (a) { a.cancel(); });
+        items.forEach(function (c) { var on = !f || c.getAttribute('data-cat') === f; c.hidden = !on; shown += on; });
+        empty.hidden = shown > 0;
+        var bar = document.querySelector('.bl-tabs');
+        if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        if (calm || !document.body.animate) return;
+        var k = 0;
+        items.forEach(function (c) { if (!c.hidden) c.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: Math.min(k++, 8) * 45, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' }); });
+      };
+      // fade the old stories out, then bring the new set in with a short stagger
+      if (calm || !document.body.animate) return swap();
+      items.forEach(function (c) { if (!c.hidden) outs.push(c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' })); });
+      Promise.all(outs.map(function (a) { return a.finished; })).then(swap);
     }); });
   })();
   </script>

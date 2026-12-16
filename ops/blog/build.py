@@ -12,13 +12,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 POSTS = ROOT / 'ops/blog/posts'
 TEMPLATE = ROOT / 'insights/when-do-you-need-market-research/index.html'
 SITE = 'https://zkkconsulting.com'
-CSS_V = '15'
+CSS_V = 16
 
 AUTHORS = {
     'jad': ('Jad Haddad', 'Co-Founder', '/team/#jad'),
     'zolomon': ('Zolomon Kaliser', 'Founder', '/team/#zolomon'),
 }
 FILTERS = ['All Briefings', 'Weekly News Digest', 'Capital & M&A', 'Medtech & FDA', 'Tech & IP Strategy']
+# Short NYT-style section names shown in the bar (the filter still matches the full category)
+LABELS = {'All Briefings': 'All', 'Weekly News Digest': 'Weekly', 'Capital & M&A': 'Economy', 'Medtech & FDA': 'Health & FDA', 'Tech & IP Strategy': 'Tech & IP'}
 
 
 def img(pid, w, extra=''):
@@ -233,7 +235,7 @@ def index(tpl, posts):
     lead = next(p for p in posts if p['cadence'] == 'Weekly News Digest')
     rest = [p for p in posts if p is not lead]
     d = date.fromisoformat(posts[0]['published'])
-    tabs = ''.join(f'<li><button type="button" class="bl-tab" data-filter="{"" if i == 0 else html.escape(f)}" aria-pressed="{"true" if i == 0 else "false"}">{html.escape(f)}</button></li>' for i, f in enumerate(FILTERS))
+    tabs = ''.join(f'<li><button type="button" class="bl-tab" data-filter="{"" if i == 0 else html.escape(f)}" aria-pressed="{"true" if i == 0 else "false"}">{html.escape(LABELS[f])}</button></li>' for i, f in enumerate(FILTERS))
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'Blog', 'name': 'ZKK Insights & Briefings', 'url': SITE + '/blogs/',
                      'publisher': {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'ZKK Consulting'}}, indent=2)
     main = f'''<main id="main">
@@ -256,10 +258,23 @@ def index(tpl, posts):
   (function () {{
     var btns = document.querySelectorAll('.bl-tab'), items = document.querySelectorAll('.bl-front .bl-story'), empty = document.querySelector('.bl-empty');
     btns.forEach(function (b) {{ b.addEventListener('click', function () {{
-      var f = b.getAttribute('data-filter'), shown = 0;
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      var f = b.getAttribute('data-filter'), shown = 0, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       btns.forEach(function (x) {{ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }});
-      items.forEach(function (c) {{ var on = !f || c.getAttribute('data-cat') === f; c.hidden = !on; shown += on; }});
-      empty.hidden = shown > 0;
+      var outs = [], swap = function () {{
+        outs.forEach(function (a) {{ a.cancel(); }});
+        items.forEach(function (c) {{ var on = !f || c.getAttribute('data-cat') === f; c.hidden = !on; shown += on; }});
+        empty.hidden = shown > 0;
+        var bar = document.querySelector('.bl-tabs');
+        if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({{ behavior: calm ? 'auto' : 'smooth', block: 'start' }});
+        if (calm || !document.body.animate) return;
+        var k = 0;
+        items.forEach(function (c) {{ if (!c.hidden) c.animate([{{ opacity: 0, transform: 'translateY(14px)' }}, {{ opacity: 1, transform: 'none' }}], {{ duration: 480, delay: Math.min(k++, 8) * 45, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' }}); }});
+      }};
+      // fade the old stories out, then bring the new set in with a short stagger
+      if (calm || !document.body.animate) return swap();
+      items.forEach(function (c) {{ if (!c.hidden) outs.push(c.animate([{{ opacity: 1 }}, {{ opacity: 0 }}], {{ duration: 180, easing: 'ease-in', fill: 'forwards' }})); }});
+      Promise.all(outs.map(function (a) {{ return a.finished; }})).then(swap);
     }}); }});
   }})();
   </script>
