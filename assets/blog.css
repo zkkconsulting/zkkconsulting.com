@@ -178,3 +178,10 @@ body.blog-pg { --bl-ink: #121212; --bl-grey: #5a5a5a; --bl-soft: #727272; --bl-r
 }
 
 .blog-pg .bl-front .bl-story[hidden] { display: none !important; }
+/* Text-only front-page slot hides its photo on All; every filtered section shows it */
+.bl-front:not(.is-filtered) .bl-grid .bl-t .bl-story-img { display: none; }
+.bl-front.is-filtered .bl-grid .bl-story-img { display: block !important; }
+@media (max-width: 860px) {
+  .bl-front.is-filtered .bl-grid > .bl-story:not([hidden]) { display: flex !important; flex-direction: column; gap: .8rem; }
+  .bl-front.is-filtered .bl-grid .bl-story-img { order: 0 !important; width: 100%; aspect-ratio: 3 / 2 !important; }
+}

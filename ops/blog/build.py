@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 POSTS = ROOT / 'ops/blog/posts'
 TEMPLATE = ROOT / 'insights/when-do-you-need-market-research/index.html'
 SITE = 'https://zkkconsulting.com'
-CSS_V = 19
+CSS_V = 21
 
 AUTHORS = {
     'jad': ('Jad Haddad', 'Co-Founder', '/team/#jad'),
@@ -213,7 +213,8 @@ def story(p, lead=False, size='m4'):
         </div>
         <a class="bl-lead-img" href="{p["url"]}" tabindex="-1" aria-hidden="true">{pic(p, 1400, eager=True, sizes="(max-width: 860px) 100vw, 760px")}</a>
       </article>'''
-    img_html = '' if size == 't' else f'<a class="bl-story-img" href="{p["url"]}" tabindex="-1" aria-hidden="true">{pic(p, 1200 if size in ("xl", "h") else 600)}</a>'
+    # text-only slots still carry the photo so a filtered section never shows a story without one
+    img_html = f'<a class="bl-story-img" href="{p["url"]}" tabindex="-1" aria-hidden="true">{pic(p, 1200 if size in ("xl", "h", "t") else 600)}</a>'
     dek = '' if size == 's' else f'<p class="bl-dek">{e(p["summary"])}</p>'
     return f'''<article class="bl-story bl-{size}" data-cat="{e(p["category"])}">
         {img_html}
