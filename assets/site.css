@@ -4028,8 +4028,7 @@ footer.site-footer.zf > .cta-band .section-label::before { background: #b8860b !
 :root body.home #reviews .rw-row .rw-card[hidden] { display: none !important; }
 :root body.home #reviews .rw-row .rw-q { -webkit-line-clamp: 5; }
 @media (max-width: 760px) {
-  :root body.home #reviews .rw-row { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  :root body.home #reviews .rw-row { grid-template-columns: 1fr; gap: .6rem; }
   :root body.home #reviews .rw-row .rw-in { padding: .85rem .9rem; }
-  :root body.home #reviews .rw-row .rw-q { font-size: .8rem; -webkit-line-clamp: 6; }
-  :root body.home #reviews .rw-row .rw-logo { display: none; }
+  :root body.home #reviews .rw-row .rw-q { -webkit-line-clamp: 4; }
 }
