@@ -4119,3 +4119,18 @@ html:root body main section.related-guides .card :is(.h-ico, .h-ico *) { color: 
 @media (min-width: 761px) { #latest .zl-list { display: flex; flex-direction: column; justify-content: space-between; } #latest .zl-item { margin-bottom: 0; padding: 1.1rem 0; } #latest .zl-item:first-child { padding-top: 0; } #latest .zl-item:last-child { padding: 1.1rem 0 0; } }
 #latest .zl-item .zl-dek { font-size: .92rem; margin: .45rem 0 .5rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 @media (min-width: 761px) { #latest .zl-item { grid-template-columns: 1fr 150px; } }
+/* Book a call: style only (gold step label, black step dots, flat square boxes, black email links) */
+html:root body .intake-layout .fstep-num { color: #8a6508 !important; }
+html:root body .stepper .step-item .step-dot { background: #fff !important; border: 1px solid #121212 !important; color: #121212 !important; box-shadow: none !important; }
+html:root body .stepper .step-item:is(.is-active, .is-done) .step-dot { background: #121212 !important; border-color: #121212 !important; color: #fff !important; }
+html:root body main section :is(.intake-panel, .next-strip, .deposit-strip) { border-radius: 0 !important; box-shadow: none !important; border: 1px solid #d6d6cf !important; background: #fff !important; }
+html:root body .deposit-strip a { color: #121212 !important; text-decoration-color: #b8860b !important; text-underline-offset: 3px; }
+html:root body .deposit-strip svg { stroke: #8a6508 !important; }
+/* Guides: keep the cards; the four core guides are twice as wide with bigger headlines */
+@media (min-width: 901px) {
+  html:root body #guides .ig-grid { grid-auto-flow: dense; }
+  html:root body #guides .ig-grid > * { grid-column: span 2 !important; }
+  html:root body #guides .ig-grid > :is(:nth-child(1), :nth-child(2), :nth-child(5), :nth-child(7)) { grid-column: span 4 !important; }
+  html:root body #guides .ig-grid > :is(:nth-child(1), :nth-child(2), :nth-child(5), :nth-child(7)) h2 { font-size: 1.55rem !important; line-height: 1.2 !important; max-width: 24ch; }
+  html:root body #guides .ig-grid > :is(:nth-child(1), :nth-child(2), :nth-child(5), :nth-child(7)) p { font-size: 1rem !important; max-width: 52ch; }
+}
