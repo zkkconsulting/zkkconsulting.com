@@ -274,7 +274,7 @@ def home_latest(posts):
     when = lambda q: f'<time datetime="{q["published"]}">{short_date(q["published"])}</time>'
     side = ''.join(f'''
         <article class="zl-item"><a class="zl-thumb" href="{q["url"]}" tabindex="-1" aria-hidden="true">{pic(q, 400)}</a>
-          <div><p class="zl-k">{e(q["category"])}</p><h3><a href="{q["url"]}">{e(q["title"])}</a></h3>{when(q)}</div></article>''' for q in rest)
+          <div><p class="zl-k">{e(q["category"])}</p><h3><a href="{q["url"]}">{e(q["title"])}</a></h3><p class="zl-dek">{e(q["summary"])}</p>{when(q)}</div></article>''' for q in rest)
     return f'''<section id="latest" class="hs" aria-labelledby="latest-title">
     <div class="zl-head"><h2 id="latest-title">Latest from ZKK Insights</h2><a href="/blogs/">All briefings</a></div>
     <div class="zl-grid">

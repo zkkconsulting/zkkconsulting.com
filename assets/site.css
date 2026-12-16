@@ -4115,3 +4115,7 @@ html:root body main > section.alt.cta-band .section-label { color: #e0b44a !impo
 html:root body main > section.alt.cta-band .btn-primary { background: #fff !important; color: #0a0a0a !important; border-color: #fff !important; }
 html:root body main > section.alt.cta-band .btn-outline { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.55) !important; }
 html:root body main section.related-guides .card :is(.h-ico, .h-ico *) { color: #e0b44a !important; }
+/* Latest: four stories on the right, spread to the full height of the lead story (no empty corner) */
+@media (min-width: 761px) { #latest .zl-list { display: flex; flex-direction: column; justify-content: space-between; } #latest .zl-item { margin-bottom: 0; padding: 1.1rem 0; } #latest .zl-item:first-child { padding-top: 0; } #latest .zl-item:last-child { padding: 1.1rem 0 0; } }
+#latest .zl-item .zl-dek { font-size: .92rem; margin: .45rem 0 .5rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (min-width: 761px) { #latest .zl-item { grid-template-columns: 1fr 150px; } }
