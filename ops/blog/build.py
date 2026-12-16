@@ -267,6 +267,26 @@ def index(tpl, posts):
     return page(tpl, head_html(tpl, 'ZKK Insights & Briefings', 'Research-backed briefings on markets, capital and emerging tech from ZKK Consulting: a weekly news digest plus rapid briefings, every source listed.', '/blogs/', img(lead['image'], 1200, lead.get('image_params', '')), ld), main)
 
 
+def home_latest(posts):
+    """Home page block: newest post big with photo, next three with thumbnails. Rewritten between the markers in /index.html."""
+    e = html.escape
+    lead, rest = posts[0], posts[1:4]
+    when = lambda q: f'<time datetime="{q["published"]}">{short_date(q["published"])}</time>'
+    side = ''.join(f'''
+        <article class="zl-item"><a class="zl-thumb" href="{q["url"]}" tabindex="-1" aria-hidden="true">{pic(q, 400)}</a>
+          <div><p class="zl-k">{e(q["category"])}</p><h3><a href="{q["url"]}">{e(q["title"])}</a></h3>{when(q)}</div></article>''' for q in rest)
+    return f'''<section id="latest" class="hs" aria-labelledby="latest-title">
+    <div class="zl-head"><h2 id="latest-title">Latest from ZKK Insights</h2><a href="/blogs/">All briefings</a></div>
+    <div class="zl-grid">
+      <article class="zl-lead"><a class="zl-img" href="{lead["url"]}" tabindex="-1" aria-hidden="true">{pic(lead, 1200)}</a>
+        <p class="zl-k">{e(lead["category"])}</p><h3><a href="{lead["url"]}">{e(lead["title"])}</a></h3>
+        <p class="zl-dek">{e(lead["summary"])}</p>{when(lead)}</article>
+      <div class="zl-list">{side}
+      </div>
+    </div>
+  </section>'''
+
+
 def check():
     assert short_date('2026-12-07') == 'Dec. 7, 2026'
     assert md('## A & B\nHi **x** [go](/c/)\n\n1. one\n2. two') == '<h2>A &amp; B</h2>\n<p>Hi <strong>x</strong> <a href="/c/">go</a></p>\n<ol><li>one</li><li>two</li></ol>'
@@ -287,4 +307,7 @@ if __name__ == '__main__':
     urls = [('/blogs/', posts[0]['published'])] + [(p['url'], p['published']) for p in posts]
     s = s.replace('</urlset>', ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>')
     sm.write_text(s)
-    print('index + sitemap updated')
+    home = ROOT / 'index.html'; h = home.read_text()
+    h = re.sub(r'<!-- latest:start -->.*?<!-- latest:end -->', lambda m: '<!-- latest:start -->\n  ' + home_latest(posts) + '\n  <!-- latest:end -->', h, flags=re.S)
+    home.write_text(h)
+    print('index + sitemap + home latest updated')
