@@ -4180,3 +4180,14 @@ html:root body main section#research:not(#x):not(.x) .h-tile { border: 0 !import
 html:root body main section#research:not(#x):not(.x) .h-tile:first-child { border-left: 0 !important; }
 html:root body main section#research .h-note a { color: #121212 !important; text-decoration: underline !important; text-decoration-color: #b8860b !important; text-underline-offset: 4px; font-weight: 600; }
 @media (max-width: 900px) { html:root body main section#research:not(#x):not(.x) .h-tile { border-left: 0 !important; border-top: 1px solid #e2e2dc !important; } html:root body main section#research:not(#x):not(.x) .h-tile:first-child { border-top: 0 !important; } }
+/* What we research (home): full photo tiles, white text over a dark fade, slow zoom on hover */
+html:root body main section#research:not(#x):not(.x) .h-tile { position: relative; overflow: hidden; min-height: 340px; display: flex !important; flex-direction: column; justify-content: flex-end; padding: 1.8rem !important; background: #0a0a0a !important; }
+html:root body main section#research .h-tile .h-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+html:root body main section#research .h-tile::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.1) 65%); }
+html:root body main section#research .h-tile > :not(.h-ph) { position: relative; z-index: 2; }
+html:root body main section#research .h-tile:hover .h-ph { transform: scale(1.08); }
+html:root body main section#research .h-tile h3 { color: #fff !important; }
+html:root body main section#research .h-tile p { color: rgba(255,255,255,.82) !important; }
+html:root body main section#research .h-tile svg { stroke: #e0b44a !important; color: #e0b44a !important; }
+@media (prefers-reduced-motion: reduce) { html:root body main section#research .h-tile .h-ph { transition: none; } html:root body main section#research .h-tile:hover .h-ph { transform: none; } }
+@media (max-width: 900px) { html:root body main section#research:not(#x):not(.x) .h-tile { min-height: 260px; } }
