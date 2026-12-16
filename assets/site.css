@@ -4206,10 +4206,10 @@ html:root body main section#research .h-tile svg { stroke: #e0b44a !important; c
 /* Phones: hero fills the screen; only the next section's blank white top peeks below it, never its text
    (Safari can show more than 100svh at load, so the gap up to 100lvh is added to the next section's top padding) */
 @media (max-width: 760px) {
-  :root body main > :is(section.bp-hero, section.hero-paper) + section { padding-top: calc(80px + 100lvh - 100svh) !important; }
+  html:root body main > :is(section.bp-hero, section.hero-paper) + section:not(#x):not(#y):not(#z) { padding-top: calc(56px + 100lvh - 100svh) !important; }
 }
-/* Book a call buttons: same roundness as the phone nav bar */
-html:root body a.btn.btn[href^="/intake"]:not(#x):not(#y) { border-radius: 26px !important; }
+/* Nav Book a call button: same pill roundness as the nav bar */
+html:root body nav#nav .nav-cta.nav-cta, html:root body nav#nav .nav-cta.nav-cta:hover { border-radius: 999px !important; }
 /* ── Phone type and sizing rules: labels never under 12px, buttons 48px tall with 12.5px text,
       card text 15px, tap targets 44px, readable line height ── */
 @media (max-width: 760px) {
@@ -4221,4 +4221,34 @@ html:root body a.btn.btn[href^="/intake"]:not(#x):not(#y) { border-radius: 26px 
   html:root body .rv-note { font-size: 14px !important; }
   html:root body main .prose p, html:root body.blog-pg .bl-body p { line-height: 1.65; }
   html:root body :is(.bl-rail-all, .zf-col a) { display: inline-block; padding: .45rem 0; }
+}
+
+/* Services How it works: the same black band as the home page */
+html:root body main section#how-it-works { background: #0a0a0a !important; box-shadow: 0 0 0 100vmax #0a0a0a !important; clip-path: inset(0 -100vmax); border: 0 !important; }
+html:root body main section#how-it-works, html:root body main section#how-it-works * { color: #fff !important; border-color: rgba(255,255,255,.18) !important; }
+html:root body main section#how-it-works * { background-color: transparent !important; box-shadow: none !important; }
+html:root body main section#how-it-works .pz-terms li { border: 1px solid rgba(255,255,255,.18) !important; }
+html:root body main section#how-it-works .pz-terms li::before { color: rgba(255,255,255,.75) !important; }
+html:root body main section#how-it-works .pz-terms p { color: rgba(255,255,255,.82) !important; }
+
+/* Phones: tighter section rhythm (56px) and headings that fill the line instead of leaving short ragged lines */
+@media (max-width: 760px) {
+  html:root body main > section:not(.bp-hero):not(.hero-paper):not(.page-hero):not(:first-child):not(#reviews):not(#how):not(#x):not(#y) { padding-top: 56px !important; padding-bottom: 56px !important; }
+  html:root body main > section h2 { text-wrap: pretty !important; }
+  html:root body.home main #research .h-note { margin-top: 1.4rem !important; }
+}
+/* Hero buttons: one solid black, one clean white (square), on every hero */
+html:root body main .hero-ctas:not(#x) a.btn.btn-primary:not(#x) { background: #0a0a0a !important; background-image: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 1px solid #0a0a0a !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:root body main .hero-ctas:not(#x) a.btn:not(.btn-primary):not(#x) { background: #fff !important; background-image: none !important; color: #121212 !important; -webkit-text-fill-color: #121212 !important; border: 1px solid #d6d6cf !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:root body main section.bp-hero .hero-ctas:not(#x) a.btn.btn-primary:not(#x) { border-color: rgba(255,255,255,.55) !important; }
+html:root body main section.bp-hero .hero-ctas:not(#x) a.btn:not(.btn-primary):not(#x) { border-color: #fff !important; }
+html:root body main .hero-ctas:not(#x) a.btn.btn-primary:not(#x):hover { background: #222 !important; }
+html:root body main .hero-ctas:not(#x) a.btn:not(.btn-primary):not(#x):hover { background: #f2f2ee !important; }
+/* Phones: blog pages start 24px under the nav, not further */
+@media (max-width: 760px) { html:root body main > section:first-child:is(.bl-art, .bl-front):not(#x):not(#y) { padding-top: 84px !important; } }
+/* Phones: the note under What we research reads as one calm sentence, with Our services as its own link below */
+@media (max-width: 760px) {
+  html:root body.home main #research .h-note { font-size: 15px !important; line-height: 1.6 !important; color: #4a554f !important; }
+  html:root body.home main #research .h-note a { font-weight: 500 !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px !important; }
+  html:root body.home main #research .h-note a[href="/services/"] { display: block; width: fit-content; margin-top: .9rem; font-weight: 600 !important; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; text-decoration-thickness: 2px !important; text-underline-offset: 6px !important; }
 }

@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 POSTS = ROOT / 'ops/blog/posts'
 TEMPLATE = ROOT / 'insights/when-do-you-need-market-research/index.html'
 SITE = 'https://zkkconsulting.com'
-CSS_V = 23
+CSS_V = 25
 
 AUTHORS = {
     'jad': ('Jad Haddad', 'Co-Founder', '/team/#jad'),
