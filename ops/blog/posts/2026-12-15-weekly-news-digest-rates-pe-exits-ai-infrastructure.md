@@ -1,5 +1,7 @@
 ---
 title: Weekly News Digest: Higher-for-Longer Rates, Private Equity Exit Pressure, and the $170B AI Infrastructure Bet
+seo_title: Weekly Digest: Rates, PE Exits, AI Spending
+seo_desc: Borrowing costs moved higher, private equity sponsors hit a wall on aging assets, and hyperscalers doubled down on physical AI infrastructure.
 category: Weekly News Digest
 cadence: Weekly News Digest
 written: 2026-12-15

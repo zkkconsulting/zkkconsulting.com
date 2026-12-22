@@ -1,5 +1,6 @@
 ---
 title: Inside the FDA’s December AI Device Wave: How Fast-Follower 510(k) Filers Are Winning Clearance
+seo_title: FDA’s December AI Device 510(k) Clearances
 category: Medtech & FDA
 cadence: Rapid Industry Briefing
 written: 2026-12-10

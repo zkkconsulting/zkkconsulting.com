@@ -1,5 +1,6 @@
 ---
 title: How Many AI Medical Devices Has the FDA Authorized? The 2026 Count, Explained
+seo_title: AI Medical Devices: The FDA’s 2026 Count
 category: Medtech & FDA
 cadence: Rapid Industry Briefing
 written: 2026-12-14

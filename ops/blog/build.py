@@ -3,6 +3,8 @@
 Run from anywhere:  python3 ops/blog/build.py
 A post file is front matter between --- lines, then a small Markdown body:
 ## headings, paragraphs, "1. " lists, **bold**, [text](url). Slug = file name minus the date prefix.
+Optional seo_title / seo_desc set the search title (43 characters or fewer) and description (160 or fewer)
+when the headline or summary is longer. The headline and summary on the page don't change.
 Nav and footer are copied from an existing guide page, so they always match the rest of the site.
 """
 import html, json, math, pathlib, re
@@ -197,7 +199,7 @@ def article(tpl, p, posts):
     </div>
   </section>
   </main>'''
-    return page(tpl, head_html(tpl, p['title'], p['summary'], p['url'], img(p['image'], 1200, extra), ld), main)
+    return page(tpl, head_html(tpl, p.get('seo_title', p['title']), p.get('seo_desc', p['summary']), p['url'], img(p['image'], 1200, extra), ld), main)
 
 
 def story(p, lead=False, size='m4'):
@@ -323,6 +325,8 @@ if __name__ == '__main__':
         out = ROOT / 'blogs' / p['slug']; out.mkdir(exist_ok=True)
         (out / 'index.html').write_text(article(tpl, p, posts))
         print(f'{p["url"]}  {p["words"]} words, {p["minutes"]} min')
+        if len(p.get('seo_title', p['title'])) > 43: print('  WARNING: search title too long, add seo_title (43 characters or fewer)')
+        if len(p.get('seo_desc', p['summary'])) > 160: print('  WARNING: description too long, add seo_desc (160 characters or fewer)')
     sm = ROOT / 'sitemap.xml'; s = sm.read_text()
     s = re.sub(r'  <url><loc>https://zkkconsulting.com/blogs/[^\n]*\n', '', s)
     urls = [('/blogs/', posts[0]['published'])] + [(p['url'], p['published']) for p in posts]

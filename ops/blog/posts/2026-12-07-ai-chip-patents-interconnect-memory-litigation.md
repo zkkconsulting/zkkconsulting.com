@@ -1,5 +1,6 @@
 ---
 title: AI Chip Patents Are Up 114%: How Hardware Teams Can Avoid the Interconnect and Memory Litigation Trap
+seo_title: AI Chip Patents: Avoid the Litigation Trap
 category: Tech & IP Strategy
 cadence: Rapid Industry Briefing
 written: 2026-12-07

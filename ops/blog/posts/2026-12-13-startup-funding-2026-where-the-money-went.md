@@ -1,5 +1,7 @@
 ---
 title: Startup Funding in 2026: Where the Money Went
+seo_title: Startup Funding 2026: Where the Money Went
+seo_desc: Global venture funding hit a record $679 billion in the first three quarters of 2026, mostly AI. Here is what that means if you are raising outside AI.
 category: Capital & M&A
 cadence: Rapid Industry Briefing
 written: 2026-12-13

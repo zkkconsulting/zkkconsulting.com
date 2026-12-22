@@ -1,5 +1,6 @@
 ---
 title: The Fed Just Pushed Rate Cuts to 2028: Three Financial Model Adjustments Founders Must Make Before January
+seo_title: Fed Rate Cuts Pushed to 2028: 3 Model Fixes
 category: Capital & M&A
 cadence: Rapid Industry Briefing
 written: 2026-12-12

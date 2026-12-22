@@ -1,5 +1,7 @@
 ---
 title: Weekly News Digest: A Flat Jobs Report, Nvidia Before the Senate, and a Warning About Internet Encryption
+seo_title: Weekly Digest: Jobs, AI Chips, Encryption
+seo_desc: Hiring stalled, senators pressed Jensen Huang on chips reaching China, and OpenAI and Anthropic said their models found weaknesses in some cryptography.
 category: Weekly News Digest
 cadence: Weekly News Digest
 written: 2026-12-08
