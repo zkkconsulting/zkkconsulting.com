@@ -14,7 +14,7 @@ cta: If you need to know which cleared devices compete with yours, or which pred
 source: U.S. Food and Drug Administration, 'Artificial Intelligence-Enabled Medical Devices' and the accompanying device list (updated December 2026)
 source: Nemko, 'FDA lists over 1,700 AI-enabled medical devices' (Dec. 10, 2026)
 ---
-The FDA says it has authorized more than 1,600 AI-enabled medical devices for marketing in the United States, counting decisions through September 2026. Trade coverage of the December update puts the total at roughly 1,700. Either way, the list has become the fastest starting point for anyone sizing an AI medtech market.
+The FDA says it has authorized more than 1,600 AI-enabled medical devices for marketing in the United States, counting decisions through September 2026. Trade coverage of the December update puts the total at roughly 1,700. Either way, the list has become the fastest starting point for anyone [sizing an AI medtech market](/medical-device-market-research/).
 
 ## What the List Counts
 The FDA's list covers devices that use artificial intelligence and have been cleared or approved through one of three paths: 510(k) clearance, De Novo classification or premarket approval (PMA). Each entry shows the device name, the company, the decision date, the review panel and the submission number, so you can pull the public summary behind any clearance. The list is sorted by decision date, newest first.
@@ -26,4 +26,4 @@ The FDA itself says the list is not a complete record of every AI-enabled device
 Radiology has always made up the largest share of the list by far, followed by cardiology and neurology. Most entries arrive through 510(k), which means a new device was compared with one already on the market. For a founder, that makes the list a map of possible predicates as much as a list of competitors. Our [December clearances briefing](/blogs/fda-december-ai-device-510k-clearances/) shows how recent filers used it.
 
 ## How to Use the Count in a Plan
-A headline number like 1,600 tells investors the category is real, but it will not size your market. Filter the list to your review panel and product code, read the summaries of the closest devices, and note how long each took from filing to decision. That gives you a competitor set, a likely regulatory path and a realistic timeline in one pass.
+A headline number like 1,600 tells investors the category is real, but it will not size your market. Filter the list to your review panel and product code, read the summaries of the closest devices, and note how long each took from filing to decision. That gives you [a competitor set](/medical-device-competitive-landscape/), a likely regulatory path and a realistic timeline in one pass.

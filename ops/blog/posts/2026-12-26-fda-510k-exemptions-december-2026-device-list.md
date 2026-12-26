@@ -37,7 +37,7 @@ On December 22 the FDA said it is evaluating safety concerns with the Shark Cryo
 The FDA describes those masks as using red, blue and infrared light to treat wrinkles and acne. Blue is not among the colors allowed under the new wrinkle exemption. The notice does not link the two actions, and neither do we. It is still a useful reminder that an exemption removes one submission. Registration, quality system, labeling and adverse event duties generally continue.
 
 ## What Changes for Competition
-When a 510(k) is no longer needed, entering a category gets cheaper and faster. Expect more low-cost entrants in basic stethoscopes, pumps and light devices, and more pressure on price. A clearance that once kept competitors out may no longer do so.
+When a 510(k) is no longer needed, entering a category gets cheaper and faster. Expect more low-cost entrants in basic stethoscopes, pumps and light devices, and [more pressure on price](/competitive-pricing-analysis/). A clearance that once kept competitors out may no longer do so.
 
 The opposite holds above the line. A stethoscope that detects heart murmurs still needs clearance, so that clearance becomes a clearer point of difference. Companies with a pending 510(k) for a device that is now exempt have a more immediate job: the FDA says they should withdraw it. The agency also recommends keeping a record of any product code change and the reason for it.
 

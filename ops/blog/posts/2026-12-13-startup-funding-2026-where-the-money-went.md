@@ -24,9 +24,9 @@ In the third quarter alone, global funding reached $159 billion across close to 
 CB Insights put third-quarter funding at $187.2 billion, well above Crunchbase's figure. The gap comes from what each firm counts as a venture round and when it records it. If you quote a funding figure in a pitch deck, name the source and stick with one source for every comparison.
 
 ## What It Means if You Are Raising Outside AI
-When most capital chases one theme, everyone else competes for a smaller pool. Investors in medtech, hardware and enterprise software are asking for tighter evidence: a bottom-up market size, named competitors and a clear reason customers will pay. A deck built on a top-down industry figure is easier to dismiss than one built from real counts.
+When most capital chases one theme, everyone else competes for a smaller pool. Investors in medtech, hardware and enterprise software are asking for tighter evidence: [a bottom-up market size](/market-sizing-for-startups/), [named competitors](/insights/competitor-analysis-for-pitch-deck/) and a clear reason customers will pay. A deck built on a top-down industry figure is easier to dismiss than one built from real counts.
 
 ## Three Things to Check Before Your Next Raise
-1. **Your market size.** Build it from customers and prices you can name, not from an analyst headline.
+1. **Your market size.** [Build it from customers and prices you can name](/tam-sam-som-calculator/), not from an analyst headline.
 2. **Your competitor set.** Include the well-funded AI entrants, even if they look different from you.
 3. **Your comparables.** Use rounds in your own category and stage, from one consistent source.

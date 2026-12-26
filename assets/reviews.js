@@ -9,6 +9,8 @@
      logo     optional, the company logo in /assets/logos/
               (with no photo, the logo stands in for it)
      text     required. Use \" if the review itself contains quotes.
+   Then run: python3 ops/blog/build.py  (copies the reviews into the
+   home page's HTML so search engines can read them)
 
    { name: "Jane Smith",
      company: "CEO, Acme Industrial",
