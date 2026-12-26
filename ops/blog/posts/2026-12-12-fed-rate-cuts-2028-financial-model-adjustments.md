@@ -27,4 +27,4 @@ By lifting the target range to 4.00%–4.25% and revising the 2027 median projec
 3. **Tighten Working Capital and BOM Costs:** Hardware and physical product companies cannot afford bloated component inventory when carrying costs are rising.
 
 ## How ZKK Consulting Helps You Prepare
-Before you walk into a board review or investor pitch with 2027 projections, your unit economics need to hold up under tough questioning. ZKK Consulting builds investor-grade financial models, sensitivity analyses, and bottom-up market sizing tailored to your exact product and cost structure. [Schedule a scoping call →](/contact/)
+Before you walk into a board review or investor pitch with 2027 projections, your unit economics need to hold up under tough questioning. ZKK Consulting builds [investor-grade financial models](/services/), sensitivity analyses, and [bottom-up market sizing](/market-sizing-for-startups/) tailored to your exact product and cost structure. [Schedule a scoping call →](/contact/)

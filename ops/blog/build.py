@@ -310,7 +310,22 @@ def home_latest(posts):
   </section>'''
 
 
+def home_reviews(js):
+    """The reviews in assets/reviews.js as plain HTML, so crawlers that skip scripts can read them. The page script replaces this."""
+    body = re.sub(r'/\*.*?\*/', '', js, flags=re.S).split('var REVIEWS =', 1)[1].strip().rstrip(';')
+    body = re.sub(r'^(\s*(?:\{\s*)?)(\w+):', r'\1"\2":', body, flags=re.M)
+    e = html.escape
+    out = ''
+    for n, r in enumerate(json.loads(re.sub(r',(\s*\])$', r'\1', body))):
+        on = '' if n else ' class="on"'
+        co = f'<span>{e(r["company"])}</span>' if r.get('company') else ''
+        out += (f'\n      <figure{on}><blockquote class="rw-q"><p>{e(r["text"], quote=False)}</p></blockquote>'
+                f'<figcaption class="rw-who"><span class="rw-id"><b>{e(r["name"])}</b>{co}</span></figcaption></figure>')
+    return out
+
+
 def check():
+    assert home_reviews('/* { name: "No" } */\nvar REVIEWS = [\n  { name: "A & B",\n    text: "He said: \\"yes\\"" },\n];\n').count('<b>A &amp; B</b>') == 1
     assert short_date('2026-12-07') == 'Dec. 7, 2026'
     assert md('## A & B\nHi **x** [go](/c/)\n\n1. one\n2. two') == '<h2>A &amp; B</h2>\n<p>Hi <strong>x</strong> <a href="/c/">go</a></p>\n<ol><li>one</li><li>two</li></ol>'
 
@@ -334,5 +349,6 @@ if __name__ == '__main__':
     sm.write_text(s)
     home = ROOT / 'index.html'; h = home.read_text()
     h = re.sub(r'<!-- latest:start -->.*?<!-- latest:end -->', lambda m: '<!-- latest:start -->\n  ' + home_latest(posts) + '\n  <!-- latest:end -->', h, flags=re.S)
+    h = re.sub(r'<!-- reviews:start -->.*?<!-- reviews:end -->', lambda m: '<!-- reviews:start --><div class="rw-spot">' + home_reviews((ROOT / 'assets/reviews.js').read_text()) + '\n    </div><!-- reviews:end -->', h, flags=re.S)
     home.write_text(h)
-    print('index + sitemap + home latest updated')
+    print('index + sitemap + home latest + home reviews updated')

@@ -15,7 +15,7 @@ source: European Patent Office, Espacenet
 source: World Intellectual Property Organization, PATENTSCOPE
 source: The Lens (lens.org)
 ---
-You do not need a paid database to run a first patent search. Five free tools cover most of what a founder or product team needs before talking to an attorney. Each has a different strength, so the best results come from using two or three together.
+You do not need a paid database to [run a first patent search](/insights/how-to-do-a-patent-landscape-search/). Five free tools cover most of what a founder or product team needs before talking to an attorney. Each has a different strength, so the best results come from using two or three together.
 
 ## 1. Google Patents
 The fastest place to start. Google Patents searches the full text of patents from major offices around the world, adds machine translations, and shows related academic papers alongside patents. It is good for a quick scan of an idea. Its weakness is precision: classification and legal status data are thinner than in the official databases.
@@ -33,4 +33,4 @@ The World Intellectual Property Organization's database is the main source for i
 A free, nonprofit platform that links patents with the scholarly papers they cite. It is useful when your field moves through academic research first, as in medtech and semiconductors, and it lets you save and share search collections.
 
 ## When a Free Search Is Not Enough
-Free tools are good for spotting obvious conflicts and learning the language of a field. They do not tell you whether you are free to sell a product. That takes a structured landscape and, for a final answer, a freedom-to-operate opinion from a patent attorney. Our guide on [landscape vs. freedom to operate](/insights/landscape-vs-freedom-to-operate/) explains the difference.
+Free tools are good for spotting obvious conflicts and learning the language of a field. They do not tell you whether you are free to sell a product. That takes [a structured landscape](/patent-landscape-research/) and, for a final answer, a freedom-to-operate opinion from a patent attorney. Our guide on [landscape vs. freedom to operate](/insights/landscape-vs-freedom-to-operate/) explains the difference.
